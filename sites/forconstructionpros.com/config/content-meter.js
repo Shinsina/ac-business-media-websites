@@ -2,5 +2,5 @@ const defaultConfig = require('@ac-business-media/package-global/config/content-
 
 module.exports = {
   ...defaultConfig,
-  enabled: true, // process.env.ENABLE_CONTENT_METER === 'true',
+  enabled: process.env.ENABLE_CONTENT_METER === 'true',
 };
