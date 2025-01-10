@@ -87,7 +87,7 @@ module.exports = {
     { provider: 'youtube', href: 'https://www.youtube.com/user/ForConstructionPros', target: '_blank' },
     { provider: 'flipboard', href: 'https://flipboard.com/@FCPnews', target: '_blank' },
   ],
-  socialMediaLinksByAlias: {
+  socialMediaLinksByChannel: {
     asphalt: [
       { provider: 'facebook', href: 'https://www.facebook.com/Asphalt.Contractor', target: '_blank' },
       { provider: 'twitter', href: 'https://twitter.com/AsphaltContrctr', target: '_blank' },
