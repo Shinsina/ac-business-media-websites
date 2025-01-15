@@ -3,7 +3,7 @@ import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import publicationListFragment from "@mindful-web/marko-web-theme-monorail-magazine/graphql/fragments/magazine-publication-list";
 import latestIssueFragment from "@mindful-web/marko-web-theme-monorail-magazine/graphql/fragments/latest-issue";
 
-$ const { site, req } = out.global;
+$ const { site, req, GAM } = out.global;
 
 $ const newsletterUrl = site.get('newsletter.externalUrl');
 
