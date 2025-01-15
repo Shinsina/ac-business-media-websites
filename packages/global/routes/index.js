@@ -26,7 +26,11 @@ module.exports = (app, siteConfig) => {
   companySearchHandler(app);
 
   // Magazine
-  magazine(app, { index: magazineIndex, issue: magazineIssue, publication: magazinePublication }, { issueFragment });
+  magazine(
+    app,
+    { index: magazineIndex, issue: magazineIssue, publication: magazinePublication },
+    { issueFragment },
+  );
 
   // rss
   rss(app);
