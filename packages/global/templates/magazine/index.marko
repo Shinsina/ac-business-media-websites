@@ -64,4 +64,12 @@ $ const link = { class: "btn btn-primary" }
       </@section>
     </marko-web-page-wrapper>
   </@page>
+  <@below-page>
+    <theme-reveal-ad-handler
+      select-all-targets=true
+      path=GAM.getAdUnit({ name: "reskin", aliases: "magazine" }).path
+      id="reveal-ad"
+    />
+    <theme-fixed-ad-bottom aliases="magazine" />
+  </@below-page>
 </marko-web-default-page-layout>

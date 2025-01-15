@@ -3,8 +3,8 @@ import contentListFragment from "@mindful-web/marko-web-theme-monorail-magazine/
 import { get, getAsObject } from "@mindful-web/object-path";
 <!-- import dayjs from "@mindful-web/dayjs"; -->
 
-$ const { site, pagination: p, } = out.global;
-$ const { id, pageNode } = data;
+$ const { site, pagination: p, GAM } = out.global;
+$ const { id, pageNode } = input;
 
 $ const perPage = 20;
 $ const excludeContentTypes = ["Company", "Product"];
@@ -177,4 +177,12 @@ $ const excludeContentTypes = ["Company", "Product"];
       </marko-web-page-wrapper>
     </marko-web-resolve-page>
   </@page>
+  <@below-page>
+    <theme-reveal-ad-handler
+      select-all-targets=true
+      path=GAM.getAdUnit({ name: "reskin", aliases: "magazine" }).path
+      id="reveal-ad"
+    />
+    <theme-fixed-ad-bottom aliases="magazine" />
+  </@below-page>
 </marko-web-magazine-issue-page-layout>
