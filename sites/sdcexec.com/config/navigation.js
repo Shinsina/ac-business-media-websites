@@ -17,6 +17,7 @@ const resources = [
   { href: '/webinars', label: 'Webinars' },
   { href: '/podcast', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
+  { href: '/videos', label: 'Videos' },
   { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
   { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/contact-us', label: 'Contact Us' },

@@ -17,6 +17,7 @@ const resources = [
   { href: '/webinars', label: 'Webinars' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
+  { href: '/videos', label: 'Videos' },
   { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/contact-us', label: 'Contact Us' },
   // { href: 'https://www.supplychainlearningcenter.com/', label: 'Learning Center', target: '_blank' },
