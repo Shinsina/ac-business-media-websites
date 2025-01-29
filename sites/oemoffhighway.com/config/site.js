@@ -1,7 +1,5 @@
-const omeda = require('@ac-business-media/refresh-theme/config/omeda');
+const omeda = require('./omeda');
 const specGuides = require('./spec-guides');
-const dragonForms = require('./dragon-forms');
-const events = require('./events');
 const gam = require('./gam');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
@@ -11,12 +9,10 @@ const omedaIdentityX = require('./omeda-identity-x');
 module.exports = {
   // module configs
   specGuides,
-  dragonForms,
-  events,
   gam,
   nativeX,
   navigation,
-  omeda: omeda({}),
+  omeda,
   identityX,
   omedaIdentityX,
   idxNavItems: {
@@ -55,28 +51,8 @@ module.exports = {
     { provider: 'flipboard', href: 'https://flipboard.com/@OEMOffHighway', target: '_blank' },
     { provider: 'instagram', href: 'https://www.instagram.com/oemoffhighway/', target: '_blank' },
   ],
-  radix: {
-    enabled: true,
-    url: 'https://radix.mindful-web.parameter1.com',
-    appId: '3415bd29-da4c-463a-8c3f-fce02de88347',
-    submissionFieldIds: [
-      { name: 'comments', id: '580f6cc935ab46ff40b015b7' },
-    ],
-  },
   gtm: {
     containerId: 'GTM-KFFMFV4',
-  },
-  mediaFuse: {
-    id: 6063,
-  },
-  gcse: {
-    id: '017383739850048358259:aj4j1qbs7ai',
-  },
-  wufoo: {
-    userName: 'acbm',
-  },
-  magazines: {
-    description: '',
   },
   contactUs: {
     notificationDefaults: {

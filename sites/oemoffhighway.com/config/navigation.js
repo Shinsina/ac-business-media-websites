@@ -1,4 +1,11 @@
-const secondaryItems = [
+const user = require('@ac-business-media/package-global/config/user');
+
+const subscribe = {
+  href: '/subscribe',
+  label: 'Subscribe',
+};
+
+const topics = [
   { href: '/engines', label: 'Engines' },
   { href: '/drivetrains', label: 'Drivetrains' },
   { href: '/fluid-power', label: 'Fluid Power' },
@@ -8,203 +15,276 @@ const secondaryItems = [
   { href: '/market-analysis', label: 'Market Analysis' },
 ];
 
+const secondary = [
+  { href: '/directory', label: 'New Equipment Directory' },
+  { href: '/videos', label: 'Video Network' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/events', label: 'Events' },
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/webinars', label: 'Webinars' },
+  // { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+];
+
+const exclusives = [
+  { href: '/specguide', label: 'Spec Guides' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/videos', label: 'Videos' },
+  { href: '/webinars', label: 'Webinars' },
+];
+
+const expertInsights = [
+  { href: '/events', label: 'Events' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/whitepapers', label: 'White Papers' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/awards', label: 'Awards' },
+];
+
+const utilities = [
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
+  { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
+];
+
+const mobileMenu = {
+  user,
+  primary: [
+    ...topics,
+  ],
+  secondary: [
+    ...secondary,
+    { href: '/events', label: 'Events' },
+    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/awards', label: 'Awards' },
+    { href: '/profit-matters', label: 'Profit Matters' },
+    { href: '/page/Subscribe-Links', label: 'Magazines' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
+    { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  ],
+};
+
 const tertiaryItems = [
   {
-    href: 'https://oemoffhighway.dragonforms.com/OOH_new&pk=OEM',
-    label: 'Magazine',
+    href: '/page/Subscribe-Links',
+    label: 'Magazines',
     icon: 'book',
     forceLabel: true,
-    target: '_blank',
   },
   {
-    href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref',
-    label: 'Newsletter',
+    href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg',
+    label: 'Newsletters',
     icon: 'mail',
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
+const tertiary = { items: [...tertiaryItems, ...user.items] };
+
 module.exports = {
-  secondary: {
-    items: secondaryItems,
-  },
+  type: 'navbar-c',
+  promos: [
+    {
+      title: subscribe.label,
+      callToAction: subscribe.label,
+      link: subscribe.href,
+    },
+  ],
+  user,
+  mobileMenu,
+  topics,
   primary: {
-    items: [
-      { href: '/magazine', label: 'Magazine' },
-      { href: '/podcasts', label: 'Podcast' },
-      { href: '/webinars', label: 'Webinars' },
-      { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
-      { href: '/expert-columns', label: 'Expert Columns' },
-      { href: '/premium-content', label: 'Premium Content' },
-      { href: '/videos', label: 'Videos' },
-      { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/contact-us', label: 'Contact Us' },
-    ],
+    items: secondary,
   },
-  tertiary: {
-    items: tertiaryItems,
+  secondary: {
+    items: topics,
   },
+  tertiary,
   contexts: [
     {
-      when: ['/engines'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/equipment', '/trucks'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/engines/cooling', label: 'Cooling' },
-          { href: '/engines/engines', label: 'Engines' },
-          { href: '/engines/filtration', label: 'Filtration' },
-          { href: '/engines/fuels-fluids', label: 'Fuels & Fluids' },
+          { href: '/trucks', label: 'Trucks' },
+          { href: '/equipment/earthmoving', label: 'Earthmoving' },
+          { href: '/equipment/fleet-maintenance', label: 'Fleet Maintenance' },
+          { href: '/equipment/attachments', label: 'Attachments' },
+          { href: '/equipment/compaction', label: 'Compaction' },
+          { href: '/equipment/crane', label: 'Crane' },
         ],
       },
     },
     {
-      when: ['/drivetrains'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/rental'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/drivetrains/axles-driveshafts', label: 'Axles & Driveshafts' },
-          { href: '/drivetrains/brake-system', label: 'Brake System' },
-          { href: '/drivetrains/clutch-transmission', label: 'Clutch & Transmission' },
-          { href: '/drivetrains/hardware', label: 'Hardware' },
-          { href: '/drivetrains/steering-control', label: 'Steering Control' },
-          { href: '/drivetrains/tracks-tires', label: 'Tracks & Tires' },
+          { href: '/rental/construction', label: 'Construction' },
+          { href: '/rental/general-tool', label: 'General Tool' },
+          { href: '/rental/lifting-equipment', label: 'Lifting Equipment' },
+          { href: '/rental/power', label: 'Power' },
+          { href: '/rental/rental-business', label: 'Rental Business' },
+          { href: '/rental/software', label: 'Software' },
+          { href: '/rental/rental-snapshot', label: 'Rental Snapshot' },
+          {
+            href: '/page/Subscribe-Links',
+            label: 'Rental Magazine ',
+            icon: 'book',
+            forceLabel: true,
+          },
+          {
+            href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=RENTALprefs&pk=managepref',
+            label: 'Rental Newsletter',
+            icon: 'mail',
+            forceLabel: true,
+            target: '_blank',
+          },
         ],
       },
     },
     {
-      when: ['/fluid-power'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/concrete'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/fluid-power/actuators', label: 'Actuators' },
-          { href: '/fluid-power/fluid-system', label: 'Fluid System' },
-          { href: '/fluid-power/pumps-motors', label: 'Pumps & Motors' },
-          { href: '/fluid-power/valves-manifolds', label: 'Valves & Manifolds' },
+          { href: '/concrete/decorative', label: 'Decorative' },
+          { href: '/concrete/equipment-products', label: 'Equipment & Products' },
+          { href: '/concrete/equipment-products/concrete-pumps', label: 'Pumps' },
+          { href: '/concrete/equipment-products/power-trowels', label: 'Trowels' },
+          { href: '/concrete/equipment-products/repair-rehabilitation-products', label: 'Repair' },
+          { href: '/concrete/world-of-concrete', label: 'World of Concrete' },
         ],
       },
     },
     {
-      when: ['/electronics'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/asphalt'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/electronics/actuators', label: 'Actuators' },
-          { href: '/electronics/connectors', label: 'Connectors' },
-          { href: '/electronics/lighting', label: 'Lighting' },
-          { href: '/electronics/power-systems', label: 'Power Systems' },
-          { href: '/electronics/safety', label: 'Safety' },
-          { href: '/electronics/sensors', label: 'Sensors' },
-          { href: '/electronics/smart-systems', label: 'Smart Systems' },
-          { href: '/electronics/wiring', label: 'Wiring' },
+          { href: '/asphalt/additives', label: 'Additives' },
+          { href: '/asphalt/plants', label: 'Plants' },
+          { href: '/asphalt/recycling', label: 'Recycling' },
+          { href: '/asphalt/pavers', label: 'Pavers' },
+          { href: '/asphalt/material-transfer-vehicles', label: 'MTV\'s' },
         ],
       },
     },
     {
-      when: ['/operator-cab'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/business'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/operator-cab/cab-system', label: 'Cab System' },
-          { href: '/operator-cab/camera-systems', label: 'Camera Systems' },
-          { href: '/operator-cab/operator-comfort', label: 'Operator Comfort' },
-          { href: '/operator-cab/operator-interface', label: 'Operator Interface' },
+          { href: '/business/business-services', label: 'Services' },
+          { href: '/business/construction-safety', label: 'Safety' },
+          { href: '/business/business-services/training-education', label: 'Training & Education' },
+          { href: '/business/labor-workforce-development', label: 'Labor' },
         ],
       },
     },
     {
-      when: ['/engineering-manufacturing'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/construction-technology'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/engineering-manufacturing/adhesives', label: 'Adhesives' },
-          { href: '/engineering-manufacturing/apps', label: 'Apps' },
-          { href: '/engineering-manufacturing/greases', label: 'Greases' },
-          { href: '/engineering-manufacturing/manufacturing', label: 'Manufacturing' },
-          { href: '/engineering-manufacturing/materials', label: 'Materials' },
-          { href: '/engineering-manufacturing/services', label: 'Services' },
-          { href: '/engineering-manufacturing/software', label: 'Software' },
-          { href: '/engineering-manufacturing/testing', label: 'Testing' },
-          { href: '/engineering-manufacturing/vehicle-body-structure', label: 'Vehicle Body & Structure' },
+          { href: '/construction-technology/apps', label: 'Apps' },
+          { href: '/construction-technology/theft-prevention', label: 'Theft Prevention' },
+          { href: '/construction-technology/personnel-management', label: 'Personnel Management' },
+          { href: '/construction-technology/equipment-monitoring-logistics', label: 'Equipment Monitoring' },
+          { href: '/construction-technology/machine-grade-control-gps-laser-other', label: 'Machine Grade Control, GPS, Laser & Other' },
         ],
       },
     },
     {
-      when: ['/market-analysis'],
-      secondary: { items: secondaryItems },
-      tertiary: { items: tertiaryItems },
+      when: ['/pavement-maintenance'],
+      secondary: { items: topics },
+      tertiary,
       primary: {
         items: [
-          { href: '/market-analysis/equipment-market-outlook', label: 'Equipment Market Outlook' },
-          { href: '/market-analysis/industry-news', label: 'Industry News' },
-          { href: '/market-analysis/trends', label: 'Trends' },
+          { href: '/pavement-maintenance/sweepers', label: 'Sweepers' },
+          { href: '/pavement-maintenance/marking-striping', label: 'Marking & Striping' },
+          { href: '/pavement-maintenance/preservation-maintenance', label: 'Preservation' },
+        ],
+      },
+    },
+    {
+      when: ['/profit-matters'],
+      secondary: { items: topics },
+      tertiary,
+      primary: {
+        items: [
+          { href: '/profit-matters?contentTypes=Blog', label: 'Blogs' },
+          { href: '/profit-matters?contentTypes=Podcast', label: 'Podcasts' },
+          { href: '/profit-matters?contentTypes=Webinar', label: 'Webinars' },
+          { href: '/profit-matters?contentTypes=Video', label: 'Videos' },
+          { href: '/profit-matters?contentTypes=Article', label: 'Articles' },
+          { href: '/profit-matters/on-site-series', label: 'Contractor’s Site Report' },
+        ],
+      },
+    },
+    {
+      when: ['/workwear'],
+      secondary: { items: topics },
+      tertiary,
+      primary: {
+        items: [
+          { href: '/workwear/accessories', label: 'Accessories' },
+          { href: '/workwear/boots-footwear', label: 'Boots & Footwear' },
+          { href: '/workwear/coveralls', label: 'Coveralls' },
+          { href: '/workwear/glasses', label: 'Glasses' },
+          { href: '/workwear/gloves', label: 'Gloves' },
+          { href: '/workwear/hard-hats-headwear', label: 'Hard Hats & Headwear' },
+          { href: '/workwear/high-visibility-apparel', label: 'High Visibility Apparel' },
+          { href: '/workwear/hoodies', label: 'Hoodies' },
+          { href: '/workwear/outerwear', label: 'Outerwear' },
+          { href: '/workwear/pants', label: 'Pants' },
+          { href: '/workwear/shirts', label: 'Shirts' },
         ],
       },
     },
   ],
-  footer: {
-    items: [
-      { href: '/contact-us', label: 'Contact Us' },
-      { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-      { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-    ],
-  },
-  menu: [
-    {
+  toggleMenu: {
+    about: {
+      // label: 'About',
+      // items: utilities,
+    },
+    col1: {
       label: 'Topics',
       items: [
-        { href: '/engines', label: 'Engines' },
-        { href: '/drivetrains', label: 'Drivetrains' },
-        { href: '/fluid-power', label: 'Fluid Power' },
-        { href: '/electronics', label: 'Electronics' },
-        { href: '/operator-cab', label: 'Operator Cab' },
-        { href: '/engineering-manufacturing', label: 'Engineering & Manufacturing' },
-        { href: '/market-analysis', label: 'Market Analysis' },
+        ...topics,
       ],
     },
-    {
+    col2: {
+      label: 'Exclusives',
+      items: [
+        ...exclusives,
+      ],
+    },
+    col3: {
+      label: 'Expert Insights',
+      items: expertInsights,
+    },
+    col4: {
       label: 'Resources',
-      items: [
-        { href: '/magazine', label: 'Magazine' },
-        { href: '/podcasts', label: 'Podcast' },
-        { href: '/webinars', label: 'Webinars' },
-        { href: 'https://www.oemsummit.com/', label: 'OEM Industry Summit', target: '_blank' },
-        { href: '/expert-columns', label: 'Expert Columns' },
-        { href: '/premium-content', label: 'Premium Content' },
-        { href: '/specguide', label: 'Engine Spec Guide' },
-        { href: '/awards', label: 'Awards' },
-        { href: '/videos', label: 'Videos' },
-        { href: '/events', label: 'Event Calendar' },
-        { href: '/directory', label: 'Component Directory' },
-        { href: '/media-center/whitepapers-ebooks', label: 'White Papers & E-Books' },
-        { href: '/minexpo-2024', label: 'MINExpo 2024' },
-        { href: '/bauma', label: 'bauma' },
-      ],
+      items: utilities,
     },
-    {
-      label: 'User Tools',
-      items: [
-        { href: '/page/sitemap', label: 'Site Section Map' },
-        { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref', label: 'Newsletters', target: '_blank' },
-        { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/magazine', label: 'Current Issue' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-        { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-      ],
-    },
-  ],
+  },
+  footer: {
+    topics,
+    more: exclusives,
+    items: [
+      ...utilities,
+      { href: '/site-map', label: 'Site Map' },
+    ],
+  },
 };

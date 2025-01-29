@@ -11,11 +11,11 @@ $theme-site-navbar-logo-height: 45px;
 $theme-site-navbar-logo-height-sm: 30px;
 
 $theme-site-header-breakpoints: (
-  hide-primary: 854px,
-  hide-secondary: 1180px,
-  small-logo: 375px,
+  hide-primary: 1100px,
+  hide-secondary: 700px,
+  small-logo: 775px,
   small-text-primary: 0,
-  small-text-secondary: 0
+  small-text-secondary: 830px
 );
 
 // Site Section Colors
@@ -29,7 +29,19 @@ $website-section-colors: (
   ifpe-conexpo: #0190ff,
 );
 
-@import "@ac-business-media/refresh-theme/scss/theme";
+$skin-block-header-overline-color: $dark;
+$theme-site-navbar-secondary-font-size: 12px !default;
+
+@import "@ac-business-media/package-global/scss/core";
+
+/*! purgecss start ignore */
+/*! critical:start|website-section.directory */
+@import "@ac-business-media/package-global/scss/components/directory-static";
+/*! critical:end|website-section.directory */
+// Will most likely move to sites.
+@import "@ac-business-media/package-global/scss/components/reveal-ad";
+/*! purgecss end ignore */
+/*! critical:end */
 
 .spec-guide-button {
   &--engine {
