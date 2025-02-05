@@ -1,3 +1,10 @@
+const user = require('@ac-business-media/package-global/config/user');
+
+const subscribe = {
+  href: '/subscribe',
+  label: 'Subscribe',
+};
+
 const topics = [
   { href: '/warehousing', label: 'Warehousing' },
   { href: '/transportation', label: 'Transportation' },
@@ -9,7 +16,7 @@ const topics = [
   { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
 ];
 
-const resources = [
+const secondary = [
   { href: '/magazine', label: 'Magazine' },
   { href: '/awards', label: 'Awards' },
   { href: '/events', label: 'Events' },
@@ -22,6 +29,48 @@ const resources = [
   { href: '/contact-us', label: 'Contact Us' },
   // { href: 'https://www.supplychainlearningcenter.com/', label: 'Learning Center', target: '_blank' },
 ];
+
+const exclusives = [
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/videos', label: 'Videos' },
+  { href: '/webinars', label: 'Webinars' },
+  // { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+];
+
+const expertInsights = [
+  // { href: '/blogs', label: 'Blogs' },
+  { href: '/events', label: 'Events' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/whitepapers', label: 'White Papers' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/awards', label: 'Awards' },
+  { href: '/profit-matters', label: 'Profit Matters' },
+];
+
+const utilities = [
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
+  { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
+];
+
+const mobileMenu = {
+  user,
+  primary: [
+    ...topics,
+  ],
+  secondary: [
+    ...secondary,
+    { href: '/events', label: 'Events' },
+    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/awards', label: 'Awards' },
+    { href: '/profit-matters', label: 'Profit Matters' },
+    { href: '/page/Subscribe-Links', label: 'Magazines' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
+    { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  ],
+};
 
 const tertiaryItems = [
   {
@@ -38,25 +87,29 @@ const tertiaryItems = [
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
+const tertiary = { items: [...tertiaryItems, ...user.items] };
+
 module.exports = {
+  type: 'navbar-c',
+  promos: [
+    {
+      title: subscribe.label,
+      callToAction: subscribe.label,
+      link: subscribe.href,
+    },
+  ],
+  user,
+  mobileMenu,
+  topics,
   primary: {
-    items: resources,
+    items: secondary,
   },
   secondary: {
     items: topics,
   },
-  tertiary: {
-    items: tertiaryItems,
-  },
-
+  tertiary,
   contexts: [
     {
       when: ['/warehousing'],
@@ -164,7 +217,7 @@ module.exports = {
     },
     {
       when: ['/awards'],
-      secondary: { items: resources },
+      secondary: { items: topics },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -180,7 +233,7 @@ module.exports = {
     },
     {
       when: ['/podcasts'],
-      secondary: { items: resources },
+      secondary: { items: topics },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -192,7 +245,7 @@ module.exports = {
     },
     {
       when: ['/multimedia'],
-      secondary: { items: resources },
+      secondary: { items: topics },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -207,52 +260,38 @@ module.exports = {
     },
 
   ],
-
-  footer: {
-    items: [
-      { href: '/contact-us', label: 'Contact Us' },
-      { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-      { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-    ],
-  },
-  menu: [
-    {
+  toggleMenu: {
+    about: {
+      // label: 'About',
+      // items: utilities,
+    },
+    col1: {
       label: 'Topics',
       items: [
         ...topics,
-        { href: '/transportation/electrification', label: 'Electrification' },
       ],
     },
-    {
+    col2: {
+      label: 'Exclusives',
+      items: [
+        ...exclusives,
+      ],
+    },
+    col3: {
+      label: 'Expert Insights',
+      items: expertInsights,
+    },
+    col4: {
       label: 'Resources',
-      items: [
-        { href: '/magazine', label: 'Magazine' },
-        { href: '/awards', label: 'Awards' },
-        { href: '/blogs', label: 'Expert Columnists' },
-        { href: '/case-studies', label: 'Case Studies' },
-        { href: '/modex', label: 'MODEX' },
-        { href: 'https://cms.megaphone.fm/channel/supplychain', label: 'Podcasts', target: '_blank' },
-        { href: '/premium-content', label: 'Premium Content' },
-        { href: '/videos', label: 'Videos' },
-        { href: '/events', label: 'Events' },
-        { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: '/webinars', label: 'Webinars' },
-        { href: 'https://www.supplychainlearningcenter.com/', label: 'Supply Chain Learning Center', target: '_blank' },
-        { href: '/multimedia', label: 'Multimedia' },
-        { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
-      ],
+      items: utilities,
     },
-    {
-      label: 'User Tools',
-      items: [
-        { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FLprefs&pk=managepref', label: 'Newsletters', target: '_blank' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-        { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-      ],
-    },
-  ],
+  },
+  footer: {
+    topics,
+    more: exclusives,
+    items: [
+      ...utilities,
+      { href: '/site-map', label: 'Site Map' },
+    ],
+  },
 };
