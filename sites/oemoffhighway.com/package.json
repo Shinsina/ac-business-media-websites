@@ -40,6 +40,7 @@
     "@mindful-web/marko-web-theme-monorail": "^1.0.0",
     "@mindful-web/object-path": "^1.0.0",
     "@mindful-web/utils": "^1.0.0",
-    "@mindful-web/web-cli": "^1.0.0"
+    "@mindful-web/web-cli": "^1.0.0",
+    "graphql-tag": "^2.10.1"
   }
 }
