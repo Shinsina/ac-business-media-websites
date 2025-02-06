@@ -1,11 +1,12 @@
-const omeda = require('@ac-business-media/refresh-theme/config/omeda');
 const contentMeter = require('./content-meter');
 const events = require('./events');
 const gam = require('./gam');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const identityX = require('./identity-x');
+const omeda = require('./omeda');
 const omedaIdentityX = require('./omeda-identity-x');
+const identityXOptInHooks = require('./identity-x-opt-in-hooks');
 
 module.exports = {
   // module configs
@@ -21,9 +22,10 @@ module.exports = {
   gam,
   nativeX,
   navigation,
-  omeda: omeda({}),
   identityX,
+  omeda,
   omedaIdentityX,
+  identityXOptInHooks,
   idxNavItems: {
     enable: true,
   },
