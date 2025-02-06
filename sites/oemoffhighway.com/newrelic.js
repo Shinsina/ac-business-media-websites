@@ -1,1 +1,1 @@
-module.exports = require('@ac-business-media/global-theme/newrelic');
+module.exports = require('@ac-business-media/package-global/newrelic');
