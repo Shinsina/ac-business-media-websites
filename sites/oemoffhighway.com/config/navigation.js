@@ -26,7 +26,7 @@ const topics = [
 ];
 
 const secondary = [
-  { href: '/directory', label: 'New Equipment Directory' },
+  { href: '/directory', label: 'Component Directory' },
   { href: '/videos', label: 'Video Network' },
   { href: '/magazine', label: 'Magazine' },
   { href: '/events', label: 'Events' },

@@ -8,6 +8,7 @@ const promoCards = require('@ac-business-media/package-global/templates/website-
 const sectionWithoutNativeX = require('@ac-business-media/package-global/templates/website-section/without-native-x');
 const sectionWithoutAds = require('@ac-business-media/package-global/templates/website-section/feed-without-ads');
 const contactUs = require('@ac-business-media/package-global/templates/website-section/contact-us');
+const staticDirectory = require('../templates/website-section/static-directory');
 
 const withoutNativeXAlias = [
 ];
@@ -51,6 +52,11 @@ module.exports = (app) => {
   }));
   app.get('/:alias(blogs)', withWebsiteSection({
     template: blogs,
+    queryFragment,
+  }));
+
+  app.get('/:alias(directory)', withWebsiteSection({
+    template: staticDirectory,
     queryFragment,
   }));
 
