@@ -3,7 +3,7 @@ const queryFragment = require('@ac-business-media/package-global/graphql/fragmen
 const blogs = require('@ac-business-media/package-global/templates/website-section/blogs');
 const webinars = require('@ac-business-media/package-global/templates/website-section/webinars');
 const upcomingEvents = require('@ac-business-media/package-global/templates/website-section/upcoming-events');
-const feedWithHeader = require('@ac-business-media/package-global/templates/website-section/feed-with-header');
+const feed = require('@ac-business-media/package-global/templates/website-section/feed');
 const section = require('@ac-business-media/package-global/templates/website-section');
 const promoCards = require('@ac-business-media/package-global/templates/website-section/promo-cards');
 const sectionWithoutNativeX = require('@ac-business-media/package-global/templates/website-section/without-native-x');
@@ -52,7 +52,7 @@ module.exports = (app) => {
     queryFragment,
   }));
   app.get('/:alias(media-center/photo-galleries)', withWebsiteSection({
-    template: feedWithHeader,
+    template: feed,
     queryFragment,
   }));
   app.get('/:alias(blogs)', withWebsiteSection({

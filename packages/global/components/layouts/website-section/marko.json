@@ -59,7 +59,6 @@
     "@with-ads": "boolean",
     "@with-native-x": "boolean",
     "@with-page-hero": "boolean",
-    "@with-feed-header": "boolean",
     "@query-params": "object"
   },
   "<global-website-section-webinars-feed-layout>": {
