@@ -1,0 +1,85 @@
+import hierarchyAliases from "@mindful-web/marko-web/utils/hierarchy-aliases";
+import queryFragment from "@mindful-web/marko-web-theme-monorail/graphql/fragments/content-list";
+import defaultValue from "@mindful-web/marko-core/utils/default-value";
+
+$ const { GAM } = out.global;
+
+$ const {
+  id,
+  alias,
+  name,
+  pageNode
+} = input;
+
+$ const adName = defaultValue(input.adName, "rotation");
+
+<marko-web-website-section-page-layout id=id alias=alias name=name>
+  <@head>
+    <marko-web-gtm-website-section-context|{ context }| alias=alias>
+      <marko-web-gtm-push data=context />
+    </marko-web-gtm-website-section-context>
+    <marko-web-resolve-page|{ data: section }| node=pageNode>
+      $ const aliases = hierarchyAliases(section);
+      <marko-web-gam-slots slots=adSlots({ aliases }) />
+      <marko-web-p1-events-track-website-section node=section />
+    </marko-web-resolve-page>
+  </@head>
+  <@above-container>
+    <marko-web-resolve-page|{ data: section }| node=pageNode>
+      $ const aliases = hierarchyAliases(section);
+      <marko-web-gam-out-of-page-ad ...GAM.getAdUnit({ name: "reskin", aliases }) />
+    </marko-web-resolve-page>
+  </@above-container>
+  <@page>
+    <marko-web-resolve-page|{ data: section, resolved }| node=pageNode>
+      $ const aliases = hierarchyAliases(section);
+      <marko-web-page-wrapper>
+        <@section>
+          <theme-gam-define-display-ad
+            name=adName
+            position="section_page"
+            aliases=[alias]
+            modifiers=["inline-section-feed"]
+          />
+        </@section>
+        <@section>
+          <div class="row">
+            <div class="col">
+              <marko-web-website-section-name tag="h1" class="page-wrapper__title" obj=section />
+              <marko-web-website-section-description class="page-wrapper__deck" obj=section />
+            </div>
+          </div>
+        </@section>
+        <@section>
+          <global-media-center-section-block title="Industry Videos">
+            <@link href="/videos/library" />
+            <@query name="website-scheduled-content" params={ limit: 3, sectionAlias: "videos/library", includeContentTypes: ["Video"], queryFragment } />
+          </global-media-center-section-block>
+        </@section>
+        <@section>
+          <global-media-center-section-block title="Technology News Tracker">
+            <@link href="/videos/technology-news-tracker" />
+            <@query name="website-scheduled-content" params={ limit: 3, sectionAlias: "videos/technology-news-tracker", includeContentTypes: ["Video"], queryFragment } />
+          </global-media-center-section-block>
+        </@section>
+        <@section>
+          <global-media-center-section-block title="Photo Galleries">
+            <@link href="/media-center/photo-galleries" />
+            <@query name="all-published-content" params={ limit: 3, includeContentTypes: ["MediaGallery"], queryFragment } />
+          </global-media-center-section-block>
+        </@section>
+        <@section>
+          <global-media-center-section-block title="White Papers & Ebooks">
+            <@link href="/media-center/whitepapers-ebooks" />
+            <@query name="all-published-content" params={ limit: 6, includeContentTypes: ["Whitepaper", "Ebook"], queryFragment } />
+          </global-media-center-section-block>
+        </@section>
+      </marko-web-page-wrapper>
+    </marko-web-resolve-page>
+  </@page>
+  <@foot>
+    <marko-web-resolve-page|{ data: section }| node=pageNode>
+      <theme-fixed-ad-bottom aliases=aliases />
+    </marko-web-resolve-page>
+  </@foot>
+</marko-web-website-section-page-layout>

@@ -9,6 +9,7 @@ const sectionWithoutNativeX = require('@ac-business-media/package-global/templat
 const sectionWithoutAds = require('@ac-business-media/package-global/templates/website-section/feed-without-ads');
 const contactUs = require('@ac-business-media/package-global/templates/website-section/contact-us');
 const staticDirectory = require('../templates/website-section/static-directory');
+const mediaCenter = require('../templates/website-section/media-center');
 
 const withoutNativeXAlias = [
 ];
@@ -60,6 +61,10 @@ module.exports = (app) => {
     queryFragment,
   }));
 
+  app.get('/:alias(media-center)', withWebsiteSection({
+    template: mediaCenter,
+    queryFragment,
+  }));
   app.get('/:alias([a-z0-9-/]+)', withWebsiteSection({
     template: section,
     queryFragment,
