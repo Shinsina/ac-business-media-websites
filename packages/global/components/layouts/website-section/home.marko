@@ -64,7 +64,7 @@ $ const promise = homePageTopStoriesLoader(apollo, {
         />
         $ const aliases = hierarchyAliases(section);
         <marko-web-page-wrapper>
-          <if(p && p.page === 1)>
+          <if(p.page === 1)>
             <@section class=["mt-3", "mb-3"]>
               <div class="row top-stories-row">
                 $ const rowOneClass = (withFeatured) ? "col-lg-5" : "col-lg-6";

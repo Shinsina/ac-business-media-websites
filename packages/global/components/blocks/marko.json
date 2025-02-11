@@ -39,6 +39,15 @@
   "<global-node-carousel-block>": {
     "template": "./node-carousel.marko"
   },
+  "<global-media-center-section-block>": {
+    "template":  "./media-center-section.marko",
+    "<link>": {},
+    "<query>": {
+      "@name": "string",
+      "@params": "object"
+    },
+    "@title": "string"
+  },
   "<global-hero-card-block>": {
     "template": "./hero-card-deck.marko",
     "@alias": "string",
