@@ -3,6 +3,7 @@ const queryFragment = require('@ac-business-media/package-global/graphql/fragmen
 const blogs = require('@ac-business-media/package-global/templates/website-section/blogs');
 const webinars = require('@ac-business-media/package-global/templates/website-section/webinars');
 const upcomingEvents = require('@ac-business-media/package-global/templates/website-section/upcoming-events');
+const feedWithHeader = require('@ac-business-media/package-global/templates/website-section/feed-with-header');
 const section = require('@ac-business-media/package-global/templates/website-section');
 const promoCards = require('@ac-business-media/package-global/templates/website-section/promo-cards');
 const sectionWithoutNativeX = require('@ac-business-media/package-global/templates/website-section/without-native-x');
@@ -11,8 +12,7 @@ const contactUs = require('@ac-business-media/package-global/templates/website-s
 const staticDirectory = require('../templates/website-section/static-directory');
 const mediaCenter = require('../templates/website-section/media-center');
 
-const withoutNativeXAlias = [
-];
+const withoutNativeXAlias = [];
 
 const withoutAdsAliases = [
   'premium-content',
@@ -49,6 +49,10 @@ module.exports = (app) => {
   });
   app.get('/:alias(events)', withWebsiteSection({
     template: upcomingEvents,
+    queryFragment,
+  }));
+  app.get('/:alias(media-center/photo-galleries)', withWebsiteSection({
+    template: feedWithHeader,
     queryFragment,
   }));
   app.get('/:alias(blogs)', withWebsiteSection({

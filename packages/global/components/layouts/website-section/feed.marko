@@ -11,6 +11,7 @@ $ const perPage = 12;
 $ const withAds = alias === "premium-content" || !GAM ? false : defaultValue(input.withAds, true);
 $ const withFeedAds = defaultValue(input.withFeedAds, false);
 $ const withPageHero = defaultValue(input.withPageHero, true);
+$ const withFeedHeader = withPageHero ? false : defaultValue(input.withFeedHeader, false);
 
 <global-website-section-default-layout
   id=id
@@ -117,7 +118,9 @@ $ const withPageHero = defaultValue(input.withPageHero, true);
         ad-name=input.adName
         with-page-hero=withPageHero
       >
-        <!-- <@header>More in ${section.name}</@header> -->
+        <if(withFeedHeader)>
+          <@header>${section.name}</@header>
+        </if>
         <@node ...input.node />
         <if(withNativeX)>
           <@native-x index=[1] name="premium-content" aliases=aliases sectionName="Sponsored Content" />
