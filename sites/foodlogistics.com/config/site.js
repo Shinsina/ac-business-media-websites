@@ -7,6 +7,7 @@ const identityX = require('./identity-x');
 const omeda = require('./omeda');
 const omedaIdentityX = require('./omeda-identity-x');
 const identityXOptInHooks = require('./identity-x-opt-in-hooks');
+const pageDetails = require('./page-details');
 
 module.exports = {
   // module configs
@@ -18,6 +19,7 @@ module.exports = {
     mobileImageOptions: { w: 240, h: 135, ar: '16:9' },
     modifiers: ['section-feed-mobile-cards'],
   },
+  pageDetails,
   events,
   gam,
   nativeX,
