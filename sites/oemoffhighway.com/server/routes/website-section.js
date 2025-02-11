@@ -14,6 +14,17 @@ const mediaCenter = require('../templates/website-section/media-center');
 
 const withoutNativeXAlias = [];
 
+const simpleFeeds = [
+  'media-center/photo-galleries',
+  'media-center/whitepapers-ebooks',
+  'videos/*',
+  'podcasts',
+  'expert-columns',
+  'premium-content',
+  'volvo-penta-challenge-everything',
+  'awards/*',
+];
+
 const withoutAdsAliases = [
   'premium-content',
   'whitepapers',
@@ -23,7 +34,7 @@ const withoutAdsAliases = [
 ];
 
 module.exports = (app) => {
-  app.get('/:alias(podcasts|videos|awards)', withWebsiteSection({
+  app.get('/:alias(videos|awards|continuing-education)', withWebsiteSection({
     template: promoCards,
     queryFragment,
   }));
@@ -47,12 +58,14 @@ module.exports = (app) => {
       queryFragment,
     }));
   });
+  simpleFeeds.forEach((alias) => {
+    app.get(`/:alias(${alias})`, withWebsiteSection({
+      template: feed,
+      queryFragment,
+    }));
+  });
   app.get('/:alias(events)', withWebsiteSection({
     template: upcomingEvents,
-    queryFragment,
-  }));
-  app.get('/:alias(media-center/photo-galleries)', withWebsiteSection({
-    template: feed,
     queryFragment,
   }));
   app.get('/:alias(blogs)', withWebsiteSection({

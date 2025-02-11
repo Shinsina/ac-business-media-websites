@@ -5,6 +5,7 @@ const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const identityX = require('./identity-x');
 const omedaIdentityX = require('./omeda-identity-x');
+const pageDetails = require('./page-details');
 
 module.exports = {
   // module configs
@@ -12,6 +13,7 @@ module.exports = {
   gam,
   nativeX,
   navigation,
+  pageDetails,
   omeda,
   identityX,
   omedaIdentityX,
