@@ -89,7 +89,7 @@ const tertiaryItems = [
   },
 ];
 
-const tertiary = { items: [...tertiaryItems ] };
+const tertiary = { items: [...tertiaryItems] };
 
 module.exports = {
   type: 'navbar-c',
