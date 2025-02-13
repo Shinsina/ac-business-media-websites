@@ -1,5 +1,5 @@
 module.exports = {
   onAuthenticationSuccess: {
-    productIds: [4303],
+    productIds: [5638],
   },
 };
