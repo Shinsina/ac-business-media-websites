@@ -87,15 +87,9 @@ const tertiaryItems = [
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
-const tertiary = { items: [...tertiaryItems, ...user.items] };
+const tertiary = { items: [...tertiaryItems ] };
 
 module.exports = {
   type: 'navbar-c',
