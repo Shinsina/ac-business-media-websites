@@ -1,20 +1,14 @@
-const sharedPublicFiles = require('@ac-business-media/refresh-theme/routes/public-files');
-const content = require('./content');
-const dynamicPages = require('./dynamic-page');
+// const directory = require('@ac-business-media/package-global/routes/directory');
+const dynamicPages = require('@ac-business-media/package-global/routes/dynamic-page');
+const nativeX = require('@ac-business-media/package-global/routes/native-x');
+
 const home = require('./home');
-const magazine = require('./magazine');
-const search = require('./search');
+const content = require('./content');
 const websiteSections = require('./website-section');
 
 module.exports = (app) => {
-  // Shared Public Files
-  sharedPublicFiles(app);
-
   // Homepage
   home(app);
-
-  // Magazine Pages
-  magazine(app);
 
   // Dynamic Pages
   dynamicPages(app);
@@ -22,8 +16,20 @@ module.exports = (app) => {
   // Content Pages
   content(app);
 
-  // Search
-  search(app);
+  // // Directory Pages have to happen after content or they wont match
+  // directory(app, {
+  //   assignedToWebsiteSectionIds: [
+  //     54289, // Asphalt
+  //     54300, // Business
+  //     54436, // Concrete
+  //     54319, // Construction Technology
+  //     54330, // Equipment
+  //     54468, // Pavement Maintenance
+  //   ],
+  // });
+
+  // Native-X story rendering
+  nativeX(app);
 
   // Website Sections
   websiteSections(app);
