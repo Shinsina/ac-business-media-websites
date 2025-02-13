@@ -1,69 +1,68 @@
-// const { withWebsiteSection } = require('@mindful-web/marko-web/middleware');
-// const section = require('@ac-business-media/refresh-theme/templates/website-section');
-// const publishedVideos = require('@ac-business-media/refresh-theme/templates/website-section/published-videos');
-// const contactUs = require('@ac-business-media/refresh-theme/templates/website-section/contact-us');
-// const queryFragment = require('@ac-business-media/refresh-theme/graphql/fragments/website-section-page');
-// const leadersFragment = require('@ac-business-media/refresh-theme/graphql/fragments/leaders-section');
-// const leaders = require('@ac-business-media/refresh-theme/templates/website-section/leaders');
-// const media = require('@ac-business-media/refresh-theme/templates/website-section/media');
-// const feed = require('@ac-business-media/refresh-theme/templates/website-section/feed');
-// const awards = require('@ac-business-media/refresh-theme/templates/website-section/awards');
-// const webinars = require('@ac-business-media/refresh-theme/templates/website-section/webinars');
-// const events = require('@ac-business-media/refresh-theme/templates/website-section/events');
+const { withWebsiteSection } = require('@mindful-web/marko-web/middleware');
+const queryFragment = require('@ac-business-media/package-global/graphql/fragments/website-section-page');
+const webinars = require('@ac-business-media/package-global/templates/website-section/webinars');
+const upcomingEvents = require('@ac-business-media/package-global/templates/website-section/upcoming-events');
+const section = require('@ac-business-media/package-global/templates/website-section');
+const feed = require('@ac-business-media/package-global/templates/website-section/feed');
+const promoCards = require('@ac-business-media/package-global/templates/website-section/promo-cards');
+const sectionWithoutNativeX = require('@ac-business-media/package-global/templates/website-section/without-native-x');
+const sectionWithoutAds = require('@ac-business-media/package-global/templates/website-section/feed-without-ads');
+const contactUs = require('@ac-business-media/package-global/templates/website-section/contact-us');
+const staticDirectory = require('../templates/website-section/static-directory');
+
+const withoutNativeXAlias = [];
+
+const simpleFeeds = [
+  'awards/*',
+  'videos/*',
+  'podcasts/*',
+  'expert-columns',
+  'premium-content',
+];
+
+const withoutAdsAliases = [];
 
 module.exports = (app) => {
-  // app.get('/:alias(leaders)', withWebsiteSection({
-  //   template: leaders,
-  //   queryFragment: leadersFragment,
-  // }));
-  // app.get('/:alias(contact-us)', withWebsiteSection({
-  //   template: contactUs,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(awards/*)', withWebsiteSection({
-  //   template: feed,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(awards)', withWebsiteSection({
-  //   template: awards,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(podcasts)', withWebsiteSection({
-  //   template: media,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(podcasts/*)', withWebsiteSection({
-  //   template: feed,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(videos)', withWebsiteSection({
-  //   template: publishedVideos,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(expert-columns)', withWebsiteSection({
-  //   template: feed,
-  //   queryFragment,
-  //   context: ({ section: s }) => ({
-  //     query: {
-  //       name: 'website-optioned-content',
-  //       params: { sectionId: s.id, optionName: 'Pinned', limit: 12 },
-  //     },
-  //   }),
-  // }));
-  // app.get('/:alias(premium-content)', withWebsiteSection({
-  //   template: feed,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(webinars)', withWebsiteSection({
-  //   template: webinars,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias(events)', withWebsiteSection({
-  //   template: events,
-  //   queryFragment,
-  // }));
-  // app.get('/:alias([a-z0-9-/]+)', withWebsiteSection({
-  //   template: section,
-  //   queryFragment,
-  // }));
+  app.get('/:alias(podcasts|videos|awards)', withWebsiteSection({
+    template: promoCards,
+    queryFragment,
+  }));
+  app.get('/:alias(webinars)', withWebsiteSection({
+    template: webinars,
+    queryFragment,
+  }));
+  app.get('/:alias(contact-us)', withWebsiteSection({
+    template: contactUs,
+    queryFragment,
+  }));
+  simpleFeeds.forEach((alias) => {
+    app.get(`/:alias(${alias})`, withWebsiteSection({
+      template: feed,
+      queryFragment,
+    }));
+  });
+  withoutNativeXAlias.forEach((alias) => {
+    app.get(`/:alias(${alias})`, withWebsiteSection({
+      template: sectionWithoutNativeX,
+      queryFragment,
+    }));
+  });
+  withoutAdsAliases.forEach((alias) => {
+    app.get(`/:alias(${alias})`, withWebsiteSection({
+      template: sectionWithoutAds,
+      queryFragment,
+    }));
+  });
+  app.get('/:alias(events)', withWebsiteSection({
+    template: upcomingEvents,
+    queryFragment,
+  }));
+  app.get('/:alias(directory)', withWebsiteSection({
+    template: staticDirectory,
+    queryFragment,
+  }));
+  app.get('/:alias([a-z0-9-/]+)', withWebsiteSection({
+    template: section,
+    queryFragment,
+  }));
 };
