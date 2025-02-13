@@ -1,6 +1,6 @@
 const configureGAM = require('@ac-business-media/package-global/config/gam');
 
-const basePath = 'oemoff-highway';
+const basePath = 'Green_Industry_Pros';
 
 const config = configureGAM({ basePath });
 
