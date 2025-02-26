@@ -65,9 +65,7 @@ $ const currentPage = search.getCurrentPage();
             <div class="col-lg-3">
               <marko-web-search-filter-container title={ value: "Filters" }>
                 <marko-web-search-content-types-filter />
-                <marko-web-search-website-sections-by-alias-filter>
-                  <@title value="Categories" />
-                </marko-web-search-website-sections-by-alias-filter>
+                <marko-web-search-website-sections-by-alias-filter title="Categories" />
               </marko-web-search-filter-container>
               <if(GAM)>
                 <div class="mb-block">
