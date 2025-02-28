@@ -1,8 +1,12 @@
-name: Deploy services (Staging)
+name: Deploy services (staging)
 
 on:
   push:
     branches: [ staging ]
+
+env:
+  ECR_REGISTRY: 598984531759.dkr.ecr.us-east-2.amazonaws.com
+  IMG_PREFIX: acbm
 
 jobs:
   version:
@@ -25,9 +29,7 @@ jobs:
 
   post-deploy-failure:
     if: failure()
-    needs:
-      - notify-start
-      - deploy-services
+    needs: [notify-start, build-services, deploy-services]
     uses: parameter1/actions/.github/workflows/notify-fail.yml@main
     secrets: inherit
     with:
@@ -35,56 +37,52 @@ jobs:
 
   post-deploy-complete:
     if: success()
-    needs:
-      - notify-start
-      - deploy-services
+    needs: [notify-start, build-services, deploy-services]
     uses: parameter1/actions/.github/workflows/notify-complete.yml@main
     secrets: inherit
     with:
       slack-thread: ${{ needs.notify-start.outputs.slack-thread }}
 
-  build:
-    needs:
-    - version
+  build-services:
+    needs: [version]
     runs-on: ubuntu-latest
     strategy:
       matrix:
         service:
-          - { path: services/ironpros-product-specs, name: ironpros-product-specs }
+          - ironpros-product-specs
     steps:
-      - uses: actions/checkout@v4
-      - uses: docker/login-action@v2
-        name: Login to ECR
+      - uses: actions/checkout@v3
+      - name: Log in to ECR
+        uses: docker/login-action@v2
         with:
-          registry: ${{ vars.AWS_ECR_REGISTRY }}
+          registry: ${{ env.ECR_REGISTRY }}
           username: ${{ secrets.AWS_ACCESS_KEY_ID }}
           password: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
       - name: Build docker image
         uses: docker/build-push-action@v3
         with:
-          file: ${{ matrix.service.path }}/Dockerfile
-          context: ./
+          context: .
+          file: services/${{ matrix.service }}/Dockerfile
           push: true
-          tags: ${{ vars.AWS_ECR_REGISTRY }}/base-cms-websites:acbm-${{ matrix.service.name }}-${{ needs.version.outputs.version }}
+          build-args: |
+            SERVICE=${{ matrix.service }}
+          tags: ${{ vars.AWS_ECR_REGISTRY }}/mindful-web/websites-staging:${{ env.IMG_PREFIX }}-${{ matrix.service }}-${{ needs.version.outputs.version }}
 
   deploy-services:
-    needs:
-    - version
-    - build
+    needs: [version, build-services]
     runs-on: ubuntu-latest
     strategy:
       matrix:
         service:
-          - { path: services/ironpros-product-specs, name: ironpros-product-specs, namespace: staging-websites-leonis }
-          - { path: services/ironpros-product-specs, name: ironpros-product-specs, namespace: staging-websites-tauron }
+          - ironpros-product-specs
     steps:
       - name: Deploy to Kubernetes
         run: |
           npx @parameter1/rancher2cli dl \
-            --wait --namespace ${{ matrix.service.namespace }} \
-            mindful-web-website-service	acbm-${{ matrix.service.name }} \
-            ${{ vars.AWS_ECR_REGISTRY }}/base-cms-websites:acbm-${{ matrix.service.name }}-${{ needs.version.outputs.version }}
+            --wait --namespace staging-websites-tauron \
+            mindful-web-website-service ${{ env.IMG_PREFIX }}-${{ matrix.service }} \
+            ${{ vars.AWS_ECR_REGISTRY }}/mindful-web/websites-staging:${{ env.IMG_PREFIX }}-${{ matrix.service }}-${{ needs.version.outputs.version }}
         env:
-          RANCHER_CLUSTERID: ${{ secrets.RANCHER_CLUSTERID_BASECMS }}
+          RANCHER_CLUSTERID: ${{ secrets.RANCHER_CLUSTERID_MINDFUL_WEB }}
           RANCHER_TOKEN: ${{ secrets.RANCHER_TOKEN }}
           RANCHER_URL: ${{ secrets.RANCHER_URL }}
