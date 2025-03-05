@@ -61,10 +61,8 @@
     "@sections <section>[]": {},
     "@id": "number",
     "@type": "string",
-    "@page-node": "object"
-  },
-  "<global-content-sponsored-layout>": {
-    "template": "./sponsored.marko"
+    "@page-node": "object",
+    "@with-ads": "boolean"
   },
   "<global-content-webinar-layout>": {
     "template": "./webinar.marko",
@@ -76,7 +74,8 @@
     "template": "./whitepaper.marko",
     "@id": "number",
     "@type": "string",
-    "@page-node": "object"
+    "@page-node": "object",
+    "@with-ads": "boolean"
   },
   "<global-content-wrapper-layout>": {
     "template": "./wrapper.marko",
