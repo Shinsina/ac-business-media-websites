@@ -33,8 +33,6 @@ $ const chunkLengths = withPageHero &&  p.page === 1 && (input.rails && input.ra
 $ const limit = chunkLengths.reduce((n, length) => (n + length), 0);
 $ const params = { ...queryParams, limit, skip };
 
-$ console.log(params);
-
 <marko-web-query|{ nodes }| name=queryName params=params>
   $ const nodeGroups = chunkLengths.reduce((chunked, length, index) => {
     const start = length * index;
