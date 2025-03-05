@@ -3,8 +3,7 @@ import { getAsArray } from "@mindful-web/object-path";
 $ const { id, type, pageNode, ...rest } = input;
 
 <marko-web-resolve-page|{ data: content }| node=pageNode>
-  $ const withAds = !getAsArray(content, "labels").includes("Sponsored")
-
+  $ const withAds = !getAsArray(content, "labels").includes("Sponsored");
   <global-content-product-layout
     id=id
     type=type
