@@ -7,6 +7,9 @@ body .document-container > .page:first-of-type {
   div.sponsored-content__hide-reskin {
     margin-top: -298px;
   }
+  + .page {
+    margin-top: 60px;
+  }
 }
 /*! critical:end */
 /*! critical:start */
