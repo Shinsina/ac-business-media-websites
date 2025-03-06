@@ -30,7 +30,7 @@ $ const displayRecommended = (displayOverlay) ? false : defaultValue(input.displ
 $ const displayPublishedDate = true;
 $ const displaySocialShare = true;
 $ const useCompanyLoadMore = defaultValue(input.useCompanyLoadMore, false);
-$ const withAds = !showOverlay; // && !idxFormId;
+$ const withAds = defaultValue(input.withAds, true) && !showOverlay;
 $ const loadMore = !showOverlay; // && !idxFormId;
 
 $ const displayInquiry = (content) => {

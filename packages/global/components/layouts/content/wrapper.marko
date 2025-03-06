@@ -34,6 +34,10 @@ $ const fixedAdBottom = defaultValue(input.fixedAdBottom, true);
   </@head>
   <@page>
     <marko-web-resolve-page|{ data: content }| node=pageNode>
+      <if(!withAds)>
+        <!-- This is used in conjuction with css to pull the .page div up to prevent invalid whitespace reserve3d for reveal ad  -->
+        <marko-web-element block-name="sponsored-content" name="hide-reskin">&nbsp;</marko-web-element>
+      </if>
       $ const bclSelector = defaultValue(input.bclSelector, '.page-contents__content-body');
       $ const bclLinkSelector = defaultValue(input.bclLinkSelector, '.bcl-injected-link');
       $ const aliases = hierarchyAliases(content.primarySection);

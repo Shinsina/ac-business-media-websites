@@ -3,20 +3,12 @@ import { getAsArray } from "@mindful-web/object-path";
 $ const { id, type, pageNode, ...rest } = input;
 
 <marko-web-resolve-page|{ data: content }| node=pageNode>
-  <if(getAsArray(content, "labels").includes("Sponsored"))>
-    <global-content-sponsored-layout
-      id=id
-      type=type
-      page-node=pageNode
-      ...rest
-    />
-  </if>
-  <else>
-    <global-content-default-layout
-      id=id
-      type=type
-      page-node=pageNode
-      ...rest
-    />
-  </else>
+  $ const withAds = !getAsArray(content, "labels").includes("Sponsored");
+  <global-content-default-layout
+    id=id
+    type=type
+    page-node=pageNode
+    with-ads=withAds
+    ...rest
+  />
 </marko-web-resolve-page>

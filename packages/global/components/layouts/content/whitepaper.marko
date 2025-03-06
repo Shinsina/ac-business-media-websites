@@ -9,14 +9,14 @@ $ const showOverlay = shouldOverlay(contentMeterState);
 
 $ const displayOverlay = (contentMeterState) ? defaultValue(contentMeterState.displayOverlay, false) : false;
 $ const displayRecommended = (displayOverlay) ? false : defaultValue(input.displayRecommended, true);
-$ const withAds = !showOverlay;
+$ const withAds = defaultValue(input.withAds, true) && !showOverlay;
 
 <global-content-wrapper-layout
   id=id
   type=type
   page-node=pageNode
+  with-ads=withAds
   ...rest
-  load-more=false
 >
   <@section|{ blockName, content, aliases }| modifiers=["content-header"]>
     $ const { primarySection } = content;
