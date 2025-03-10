@@ -22,10 +22,6 @@ const loadFeaturedContent = async (apolloClient, params = {}) => {
     requiresImage: true,
     queryFragment: defaultFragment,
   };
-  console.log('featured', {
-    ...defaults,
-    ...params,
-  })
   return websiteScheduledContent(apolloClient, {
     ...defaults,
     ...params,
