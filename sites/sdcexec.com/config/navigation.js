@@ -235,7 +235,6 @@ module.exports = {
         { href: '/professional-development', label: 'Prof Dev' },
         { href: '/transportation/electrification', label: 'Electrification' },
         { href: '/sourcing-procurement/reverse-logistics', label: 'Reverse Logistics' },
-        { href: '/alexis-asks', label: 'Alexis Asks' },
         { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
       ],
     },
