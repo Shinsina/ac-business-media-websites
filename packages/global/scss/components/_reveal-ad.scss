@@ -1,6 +1,16 @@
 /*! critical:start */
 @import "@mindful-web/marko-web-reveal-ad/scss/reveal-ad";
 @import "@mindful-web/marko-web-theme-monorail/scss/components/reveal-ad";
+// remove whitespace on sponsored content or when this div is added to content pages
+//  when labels of Sponsored is applied or withAds = false in content wrapper
+body .document-container > .page:first-of-type {
+  div.sponsored-content__hide-reskin {
+    margin-top: -298px;
+  }
+  + .page {
+    margin-top: 60px;
+  }
+}
 /*! critical:end */
 /*! critical:start */
 
