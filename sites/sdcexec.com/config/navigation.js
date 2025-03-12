@@ -150,7 +150,7 @@ module.exports = {
           { href: '/sourcing-procurement/manufacturing', label: 'Manufacturing' },
           { href: '/sourcing-procurement/sourcing-solutions', label: 'Sourcing Solutions' },
           { href: '/sourcing-procurement/reverse-logistics', label: 'Reverse Logistics' },
-
+          { href: '/sourcing-procurement/consulting', label: 'Consulting' },
         ],
       },
     },
