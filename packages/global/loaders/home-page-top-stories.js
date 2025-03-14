@@ -17,7 +17,7 @@ const loadTopStoryContent = async (apolloClient, params = {}) => {
 
 const loadFeaturedContent = async (apolloClient, params = {}) => {
   const defaults = {
-    limit: 1,
+    limit: 2,
     sectionAlias: 'home/featured',
     requiresImage: true,
     queryFragment: defaultFragment,
