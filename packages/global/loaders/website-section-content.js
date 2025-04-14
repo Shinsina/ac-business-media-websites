@@ -17,7 +17,6 @@ const loadFeaturedContent = async (apolloClient, params = {}) => {
 const loadStandardContent = async (apolloClient, params = {}) => {
   const defaults = {
     limit: 4,
-    optionName: ['Pinned', 'Standard'],
     queryFragment: defaultFragment,
   };
 

@@ -4,7 +4,7 @@ const defaultFragment = require('../graphql/fragments/home-page-top-stories');
 const loadTopStoryContent = async (apolloClient, params = {}) => {
   const defaults = {
     limit: 1,
-    sectionAlias: 'home', // 'home/top-story',
+    sectionAlias: 'home/top-story',
     requiresImage: true,
     queryFragment: defaultFragment,
   };
@@ -17,8 +17,20 @@ const loadTopStoryContent = async (apolloClient, params = {}) => {
 
 const loadFeaturedContent = async (apolloClient, params = {}) => {
   const defaults = {
+    limit: 2,
+    sectionAlias: 'home/featured',
+    requiresImage: true,
+    queryFragment: defaultFragment,
+  };
+  return websiteScheduledContent(apolloClient, {
+    ...defaults,
+    ...params,
+  });
+};
+
+const loadLatestContent = async (apolloClient, params = {}) => {
+  const defaults = {
     limit: 8,
-    sectionAlias: 'home', // 'latest-news',
     queryFragment: defaultFragment,
   };
   return websiteScheduledContent(apolloClient, {
@@ -30,6 +42,7 @@ const loadFeaturedContent = async (apolloClient, params = {}) => {
 module.exports = async (apolloClient, {
   topStoryParams,
   featuredParams,
+  latestParams,
 } = {}) => {
   let topStory = await loadTopStoryContent(apolloClient);
   let topStoryIds = topStory.nodes.map((node) => node.id);
@@ -37,9 +50,7 @@ module.exports = async (apolloClient, {
   // a single featured story with the featued alias
   if (topStoryIds.length === 0) {
     topStory = await loadFeaturedContent(apolloClient, {
-      sectionAlias: 'home', // 'home/top-story',
       ...topStoryParams,
-      limit: 1,
     });
     topStoryIds = topStory.nodes.map((node) => node.id);
   }
@@ -50,10 +61,17 @@ module.exports = async (apolloClient, {
   });
   const featuredIds = featured.nodes.map((node) => node.id);
 
-  const ids = [...topStoryIds, ...featuredIds];
+  const latest = await loadLatestContent(apolloClient, {
+    ...latestParams,
+    excludeContentIds: [...topStoryIds, ...featuredIds],
+  });
+  const latestIds = featured.nodes.map((node) => node.id);
+
+  const ids = [...topStoryIds, ...featuredIds, ...latestIds];
   return {
     topStory,
     featured,
+    latest,
     ids,
   };
 };
