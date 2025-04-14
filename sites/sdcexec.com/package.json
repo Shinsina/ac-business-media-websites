@@ -32,12 +32,12 @@
   "dependencies": {
     "@ac-business-media/package-directory": "^3.1.10",
     "@ac-business-media/refresh-theme": "^3.1.10",
-    "@mindful-web/marko-core": "^1.0.0",
-    "@mindful-web/marko-web": "^1.3.0",
-    "@mindful-web/marko-web-omeda": "^1.0.1",
-    "@mindful-web/object-path": "^1.0.0",
-    "@mindful-web/utils": "^1.0.0",
-    "@mindful-web/web-cli": "^1.0.2",
+    "@mindful-web/marko-core": "^1.11.9",
+    "@mindful-web/marko-web": "^1.11.9",
+    "@mindful-web/marko-web-omeda": "^1.11.9",
+    "@mindful-web/object-path": "^1.11.9",
+    "@mindful-web/utils": "^1.11.9",
+    "@mindful-web/web-cli": "^1.11.9",
     "graphql": "^14.5.4",
     "graphql-tag": "^2.10.1"
   }
