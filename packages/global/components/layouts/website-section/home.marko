@@ -23,10 +23,12 @@ $ const latestTitle = defaultValue(input.latestTitle, "Latest News");
 $ const morePrefix = defaultValue(input.morePrefix, "More from");
 
 $ const promise = homePageTopStoriesLoader(apollo, {
-  featuredParams: { limit: 6 },
+  // topStoryParams = {},
+  // featuredParams: { limit: 12 },
+  latestParams: { limit: 6 },
 });
 <marko-web-resolve|{ resolved: sectionContent }| promise=promise>
-  $ const { topStory, featured, ids } = sectionContent;
+  $ const { topStory, featured, latest, ids } = sectionContent;
   <theme-website-section-page id=id alias=alias name=name>
     <@head>
       <marko-web-resolve-page|{ data: section }| node=pageNode>
@@ -62,8 +64,6 @@ $ const promise = homePageTopStoriesLoader(apollo, {
                       siteContext: topStoryNode.siteContext,
                       primaryImage: topStoryNode.primaryImage,
                     };
-                    $ const featuredCardNodes = topStoryNode;
-                    $ const cardNodes = topStoryNode;
                     <marko-web-element tag="h1" block-name="top-stories" name="header">Top Story</marko-web-element>
                     <marko-web-element block-name="top-story" name="row">
                       <marko-web-element block-name="top-story" name="col" modifiers=["hero"]>
@@ -93,21 +93,21 @@ $ const promise = homePageTopStoriesLoader(apollo, {
                   </if>
                 </div>
                 <div class="col-lg-4">
-                  $ const featuredNodes = featured.nodes;
-                  <theme-latest-content-list-block nodes=featuredNodes title=latestTitle >
-                    <@query-params exclude-content-ids=ids limit=7 />
+                  <theme-latest-content-list-block nodes=latest.nodes title=latestTitle >
+                    <!-- <@query-params exclude-content-ids=ids limit=7 /> -->
                     <!-- <@native-x indexes=[0] name="default" aliases=aliases /> -->
                     <@node with-section=false with-dates=false display-image=false />
                   </theme-latest-content-list-block>
                 </div>
                 <div class="col-lg-3">
-                  <!-- @todo set back to home/featured and { limit: 2 } -->
                   <div class="mb-3">
+                    $ const featuredQueryParams = featured.nodes && featured.nodes.length !== 0 ? {} : { limit: 2, excludeContentIds: ids };
                     <theme-content-card-deck-block
                       title="Featured"
-                      alias="home"
                       cols=1
-                      query-params={ limit: 2, skip: 8 }
+                      nodes=featured.nodes
+                      query-params=featuredQueryParams
+                      alias="home/featured"
                       view-more=false
                     >
                       <@node with-section=false image={ ar: "16:9" } />
@@ -165,7 +165,6 @@ $ const promise = homePageTopStoriesLoader(apollo, {
 
           <@section>
             <global-section-feed-wrapper
-              alias=section.alias
               aliases=aliases
               with-pagination=true
               with-ads=withAds
@@ -174,7 +173,6 @@ $ const promise = homePageTopStoriesLoader(apollo, {
             >
               <@header>${i18n(morePrefix)} ${config.siteName()}</@header>
               <@query-params
-                sectionAlias=section.alias
                 excludeContentIds=sectionContent.ids
               />
               <@native-x index=[1] name="premium-content" aliases=aliases sectionName="Sponsored Content" />
