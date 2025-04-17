@@ -11,7 +11,7 @@ $ const {
 
 $ const withPagination = defaultValue(input.withPagination, true);
 $ const perPage = 12;
-
+$ const queryName = ["all-author-content", "website-scheduled-content"].includes(input.queryName) ? input.queryName : "website-scheduled-content";
 $ const { noRail, modifiers } = input;
 $ const path = input.path || input.alias || req.path;
 $ const withAds = GAM ? defaultValue(input.withAds, true) : false;
@@ -33,7 +33,7 @@ $ const chunkLengths = [3, 3, 3, 3];
 $ const limit = chunkLengths.reduce((n, length) => (n + length), 0);
 $ const params = { ...queryParams, limit, skip };
 
-<marko-web-query|{ nodes }| name="website-scheduled-content" params=params>
+<marko-web-query|{ nodes }| name=queryName params=params>
   $ const nodeGroups = chunkLengths.reduce((chunked, length, index) => {
     const start = length * index;
     const end = start + length;
@@ -44,7 +44,7 @@ $ const params = { ...queryParams, limit, skip };
   <if(input.rails && input.rails.length === 1)>
     <if(p.page === 1 && withPageHero)>
       $ const heroParams = { ...queryParams, limit: 6, requiresImage: true };
-      <marko-web-query|{ nodes: heroNodes }| name="website-scheduled-content" params=heroParams>
+      <marko-web-query|{ nodes: heroNodes }| name=queryName params=heroParams>
         <global-section-hero-block nodes=heroNodes aliases=input.aliases />
       </marko-web-query>
       <if(withAds)>
@@ -61,7 +61,7 @@ $ const params = { ...queryParams, limit, skip };
       </if>
       $ const recommendedLimit = 4;
       $ const recommendedParams = { ...queryParams, limit: recommendedLimit, skip: 6, requiresImage: true };
-      <marko-web-query|{ nodes: recommendedNodes }| name="website-scheduled-content" params=recommendedParams>
+      <marko-web-query|{ nodes: recommendedNodes }| name=queryName params=recommendedParams>
         <theme-content-card-deck-block cols=recommendedLimit title="Recommended" nodes=recommendedNodes with-native-x=true>
           <@node image={ ar: "16:9" } ...input.node />
           <@native-x indexes=[3] name="default" aliases=input.aliases />
@@ -126,7 +126,7 @@ $ const params = { ...queryParams, limit, skip };
             </else>
           </for>
           <if(withPagination)>
-            <theme-section-feed-block|{ totalCount }| alias=input.alias query-name="website-scheduled-content" count-only=true>
+            <theme-section-feed-block|{ totalCount }| alias=input.alias query-name=queryName count-only=true>
               <@query-params ...queryParams />
               <theme-pagination-controls
                 per-page=limit
@@ -176,7 +176,7 @@ $ const params = { ...queryParams, limit, skip };
             />
           </for>
           <if(withPagination)>
-            <theme-section-feed-block|{ totalCount }| alias=input.alias query-name="website-scheduled-content" count-only=true>
+            <theme-section-feed-block|{ totalCount }| alias=input.alias query-name=queryName count-only=true>
               <@query-params ...queryParams />
               <theme-pagination-controls
                 per-page=limit
@@ -227,7 +227,7 @@ $ const params = { ...queryParams, limit, skip };
           />
         </for>
         <if(withPagination)>
-          <theme-section-feed-block|{ totalCount }| alias=input.alias query-name="website-scheduled-content" count-only=true>
+          <theme-section-feed-block|{ totalCount }| alias=input.alias query-name=queryName count-only=true>
             <@query-params ...queryParams />
             <theme-pagination-controls
               per-page=limit
@@ -306,7 +306,7 @@ $ const params = { ...queryParams, limit, skip };
           />
         </for>
         <if(withPagination)>
-          <theme-section-feed-block|{ totalCount }| alias=input.alias query-name="website-scheduled-content" count-only=true>
+          <theme-section-feed-block|{ totalCount }| alias=input.alias query-name=queryName count-only=true>
             <@query-params ...queryParams />
             <theme-pagination-controls
               per-page=limit
