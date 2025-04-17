@@ -18,6 +18,7 @@ const staticPage = require('./static-page');
 const subscribe = require('./subscribe');
 
 const magazineIndex = require('../templates/magazine/index');
+const magazinePublication = require('../templates/magazine/publication');
 const magazineIssue = require('../templates/magazine/issue');
 
 module.exports = (app, siteConfig) => {
@@ -25,7 +26,11 @@ module.exports = (app, siteConfig) => {
   companySearchHandler(app);
 
   // Magazine
-  magazine(app, { index: magazineIndex, issue: magazineIssue }, { issueFragment });
+  magazine(
+    app,
+    { index: magazineIndex, issue: magazineIssue, publication: magazinePublication },
+    { issueFragment },
+  );
 
   // rss
   rss(app);

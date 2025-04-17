@@ -6,6 +6,6 @@ module.exports = config({
   omedaConfig,
   idxConfig,
   // @todo: rapidIdentProductId & siteId
-  rapidIdentProductId: 15375,
+  rapidIdentProductId: 15697,
   websiteBehaviorAttributeId: 524706,
 });

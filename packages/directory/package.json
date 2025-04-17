@@ -1,6 +1,6 @@
 {
   "name": "@ac-business-media/package-directory",
-  "version": "3.0.0",
+  "version": "3.1.10",
   "author": "Jacob Bare <jacob@limit0.io>",
   "repository": "https://github.com/parameter1/ac-business-media-websites/tree/master/packages/directory",
   "license": "MIT",
@@ -13,10 +13,10 @@
     "test": "yarn lint && yarn compile --no-clean"
   },
   "dependencies": {
-    "@mindful-web/marko-core": "^1.0.0",
-    "@mindful-web/marko-web": "^1.0.0",
-    "@mindful-web/marko-web-theme-default": "^1.0.0",
-    "@mindful-web/object-path": "^1.0.0"
+    "@mindful-web/marko-core": "^1.11.9",
+    "@mindful-web/marko-web": "^1.11.9",
+    "@mindful-web/marko-web-theme-default": "^1.11.9",
+    "@mindful-web/object-path": "^1.11.9"
   },
   "engines": {
     "node": ">=14.15"

@@ -1,5 +1,4 @@
-import { buildImgixUrl } from "@mindful-web/image";
-import { getAsArray, getAsObject, get } from "@mindful-web/object-path";
+import { getAsArray } from "@mindful-web/object-path";
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import getContentPreview from "@mindful-web/marko-web-theme-monorail/utils/get-content-preview";
 import { shouldOverlay, restrictContentByReg, shouldTruncate } from "@mindful-web/marko-web-theme-monorail/utils/content-meter-helpers";
@@ -33,7 +32,7 @@ $ const displaySocialShare = ["contact"].includes(type) ? false : true;
 $ const shouldInjectAds = false; // ["article", "video", "news", "podcast"].includes(type);
 $ const displayRecommended = (displayOverlay) ? false : defaultValue(input.displayRecommended, true);
 
-$ const withAds = !showOverlay && !idxFormId;
+$ const withAds = defaultValue(input.withAds, true) && !showOverlay && !idxFormId;
 $ const loadMore = !showOverlay && !idxFormId;
 
 <global-content-wrapper-layout

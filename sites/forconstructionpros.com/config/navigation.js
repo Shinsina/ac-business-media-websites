@@ -141,6 +141,7 @@ module.exports = {
           { href: '/rental/power', label: 'Power' },
           { href: '/rental/rental-business', label: 'Rental Business' },
           { href: '/rental/software', label: 'Software' },
+          { href: '/rental/rental-snapshot', label: 'Rental Snapshot' },
           {
             href: '/page/Subscribe-Links',
             label: 'Rental Magazine ',

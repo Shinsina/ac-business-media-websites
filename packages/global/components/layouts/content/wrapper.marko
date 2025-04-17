@@ -23,6 +23,7 @@ $ const fixedAdBottom = defaultValue(input.fixedAdBottom, true);
 >
   <@head>
     <marko-web-resolve-page|{ data: content }| node=pageNode>
+      <global-parsely-content content=content />
       <marko-web-p1-events-track-content node=content />
       <global-gam-content-targeting|{ adChannels: ad_channels }| obj=content>
         <marko-web-gtm-content-context|{ context }| id=id>
@@ -34,6 +35,10 @@ $ const fixedAdBottom = defaultValue(input.fixedAdBottom, true);
   </@head>
   <@page>
     <marko-web-resolve-page|{ data: content }| node=pageNode>
+      <if(!withAds)>
+        <!-- This is used in conjuction with css to pull the .page div up to prevent invalid whitespace reserve3d for reveal ad  -->
+        <marko-web-element block-name="sponsored-content" name="hide-reskin">&nbsp;</marko-web-element>
+      </if>
       $ const bclSelector = defaultValue(input.bclSelector, '.page-contents__content-body');
       $ const bclLinkSelector = defaultValue(input.bclLinkSelector, '.bcl-injected-link');
       $ const aliases = hierarchyAliases(content.primarySection);
@@ -136,21 +141,19 @@ $ const fixedAdBottom = defaultValue(input.fixedAdBottom, true);
     </if>
   </@below-page>
   <@belowContainer>
-    <if(type !== "page")>
-      <marko-web-resolve-page|{ data: content, resolved }| node=pageNode>
-        $ const section = content.primarySection;
-        $ const labels = getAsArray(content, "labels");
-        $ const isSponsored = labels.includes("Sponsored");
-        $ const aliases = hierarchyAliases(section);
-        <if(withAds && !isSponsored)>
-          <theme-reveal-ad-handler
-            select-all-targets=true
-            path=GAM.getAdUnit({ name: "reskin", aliases }).path
-            id="reveal-ad"
-          />
-          <theme-fixed-ad-bottom aliases=aliases />
-        </if>
-      </marko-web-resolve-page>
-    </if>
+    <marko-web-resolve-page|{ data: content, resolved }| node=pageNode>
+      $ const section = content.primarySection;
+      $ const labels = getAsArray(content, "labels");
+      $ const isSponsored = labels.includes("Sponsored");
+      $ const aliases = hierarchyAliases(section);
+      <if(withAds && !isSponsored)>
+        <theme-reveal-ad-handler
+          select-all-targets=true
+          path=GAM.getAdUnit({ name: "reskin", aliases }).path
+          id="reveal-ad"
+        />
+        <theme-fixed-ad-bottom aliases=aliases />
+      </if>
+    </marko-web-resolve-page>
   </@belowContainer>
 </theme-content-page>
