@@ -191,6 +191,7 @@ module.exports = {
         { href: '/directory', label: 'Component Directory' },
         { href: '/media-center/whitepapers-ebooks', label: 'White Papers & E-Books' },
         { href: '/minexpo-2024', label: 'MINExpo 2024' },
+        { href: '/bauma', label: 'bauma' },
       ],
     },
     {
