@@ -105,13 +105,7 @@ $ const withPageHero = defaultValue(input.withPageHero, true);
       <marko-web-website-section-description obj=section />
     </else> -->
 
-    <if(![
-      "premium-content",
-      "whitepapers",
-      "km-international-videos",
-      "equipment/USG-your-unrivaled-edge-series",
-      "profit-matters/on-site-series"
-      ].includes(alias) || !nxConfig.domainName)>
+    <if(alias !== "premium-content" || !nxConfig.domainName)>
       <global-section-feed-wrapper
         aliases=aliases
         alias=alias
@@ -156,13 +150,7 @@ $ const withPageHero = defaultValue(input.withPageHero, true);
         </@rail> -->
       </global-section-feed-wrapper>
     </if>
-    <else-if([
-      "premium-content",
-      "whitepapers",
-      "km-international-videos",
-      "equipment/USG-your-unrivaled-edge-series",
-      "profit-matters/on-site-series"
-      ].includes(alias))>
+    <else-if(alias === "premium-content")>
       <global-section-feed-wrapper
         aliases=aliases
         alias=alias
