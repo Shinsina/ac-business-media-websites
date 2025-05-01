@@ -1,21 +1,30 @@
-const omeda = require('@ac-business-media/refresh-theme/config/omeda');
-const dragonForms = require('./dragon-forms');
-const events = require('./events');
+const contentMeter = require('./content-meter');
 const gam = require('./gam');
 const identityX = require('./identity-x');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
+const omeda = require('./omeda');
 const omedaIdentityX = require('./omeda-identity-x');
+const identityXOptInHooks = require('./identity-x-opt-in-hooks');
+const pageDetails = require('./page-details');
 
 module.exports = {
   // module configs
-  dragonForms,
-  events,
   gam,
   nativeX,
   navigation,
-  omeda: omeda({}),
+  contentMeter,
+  omeda,
+  showHomeRecommendedBlock: true,
+  showHomeVideoNetworkBlock: true,
+  sectionFeed: {
+    imageOptions: { w: 240, h: 135, ar: '16:9' },
+    mobileImageOptions: { w: 240, h: 135, ar: '16:9' },
+    modifiers: ['section-feed-mobile-cards'],
+  },
+  pageDetails,
   identityX,
+  identityXOptInHooks,
   omedaIdentityX,
   idxNavItems: {
     enable: true,

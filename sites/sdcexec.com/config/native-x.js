@@ -1,26 +1,37 @@
-module.exports = {
-  placements: {
-    default: '5b560a22a4ac010001bbc500',
-    warehousing: '5b560978a4ac010001bbc4f9',
-    transportation: '5b5609832a488f0001ecf2c3',
-    'sourcing-procurement': '5b56098f2a488f0001ecf2c5',
-    'risk-compliance': '5b5609a62a488f0001ecf2c7',
-    'software-technology': '5b5609b52a488f0001ecf2c8',
-    sustainability: '5b5609c6a4ac010001bbc4fc',
-    '3pl-4pl': '5b5609e22a488f0001ecf2c9',
-    'professional-development': '5b5609ee2a488f0001ecf2ca',
-  },
-  content: {
-    latestIn: {
-      indexes: [0, 2],
-    },
-    latest: {
-      initial: {
-        indexes: [5, 11],
-      },
-      loadMore: {
-        indexes: [11],
-      },
-    },
-  },
-};
+const configureNativeX = require('@ac-business-media/package-global/config/native-x');
+
+const config = configureNativeX();
+
+config.enabled = true;
+config.domainName = 'www.sdcexec.com';
+
+config
+  .setAliasPlacements('default', [
+    { name: 'default', id: '5b560a22a4ac010001bbc500' },
+  ])
+  .setAliasPlacements('warehousing', [
+    { name: 'default', id: '5b560978a4ac010001bbc4f9' },
+  ])
+  .setAliasPlacements('transportation', [
+    { name: 'default', id: '5b5609832a488f0001ecf2c3' },
+  ])
+  .setAliasPlacements('sourcing-procurement', [
+    { name: 'default', id: '5b56098f2a488f0001ecf2c5' },
+  ])
+  .setAliasPlacements('risk-compliance', [
+    { name: 'default', id: '5b5609a62a488f0001ecf2c7' },
+  ])
+  .setAliasPlacements('software-technology', [
+    { name: 'default', id: '5b5609b52a488f0001ecf2c8' },
+  ])
+  .setAliasPlacements('sustainability', [
+    { name: 'default', id: '5b5609c6a4ac010001bbc4fc' },
+  ])
+  .setAliasPlacements('3pl-4pl', [
+    { name: 'default', id: '5b5609e22a488f0001ecf2c9' },
+  ])
+  .setAliasPlacements('professional-development', [
+    { name: 'default', id: '5b5609ee2a488f0001ecf2ca' },
+  ]);
+
+module.exports = config;
