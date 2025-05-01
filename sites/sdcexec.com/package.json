@@ -32,6 +32,7 @@
   ],
   "dependencies": {
     "@ac-business-media/package-global": "^3.3.5",
+    "@mindful-web/marko-web-theme-monorail": "^1.15.0",
     "@mindful-web/marko-core": "^1.11.9",
     "@mindful-web/marko-web": "^1.11.9",
     "@mindful-web/marko-web-omeda": "^1.11.9",
