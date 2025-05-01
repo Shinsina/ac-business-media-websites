@@ -3,6 +3,7 @@ const gam = require('./gam');
 const identityX = require('./identity-x');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
+const newsletter = require('./newsletter');
 const omeda = require('./omeda');
 const omedaIdentityX = require('./omeda-identity-x');
 const identityXOptInHooks = require('./identity-x-opt-in-hooks');
@@ -13,6 +14,7 @@ module.exports = {
   gam,
   nativeX,
   navigation,
+  newsletter,
   contentMeter,
   omeda,
   showHomeRecommendedBlock: true,
