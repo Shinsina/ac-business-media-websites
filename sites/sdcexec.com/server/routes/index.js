@@ -1,20 +1,17 @@
-const sharedPublicFiles = require('@ac-business-media/refresh-theme/routes/public-files');
-const content = require('./content');
-const dynamicPages = require('./dynamic-page');
+// const sharedPublicFiles = require('@ac-business-media/refresh-theme/routes/public-files');
+const dynamicPages = require('@ac-business-media/package-global/routes/dynamic-page');
+const nativeX = require('@ac-business-media/package-global/routes/native-x');
+
 const home = require('./home');
-const magazine = require('./magazine');
-const search = require('./search');
+const content = require('./content');
 const websiteSections = require('./website-section');
 
 module.exports = (app) => {
   // Shared Public Files
-  sharedPublicFiles(app);
+  // sharedPublicFiles(app);
 
   // Homepage
   home(app);
-
-  // Magazine Pages
-  magazine(app);
 
   // Dynamic Pages
   dynamicPages(app);
@@ -22,8 +19,7 @@ module.exports = (app) => {
   // Content Pages
   content(app);
 
-  // Search
-  search(app);
+  nativeX(app);
 
   // Website Sections
   websiteSections(app);
