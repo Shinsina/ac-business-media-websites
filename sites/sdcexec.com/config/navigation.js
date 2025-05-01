@@ -1,3 +1,10 @@
+const user = require('@ac-business-media/package-global/config/user');
+
+const subscribe = {
+  href: '/subscribe',
+  label: 'Subscribe',
+};
+
 const topics = [
   { href: '/warehousing', label: 'Warehousing' },
   { href: '/transportation', label: 'Transportation' },
@@ -9,7 +16,7 @@ const topics = [
   { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
 ];
 
-const resources = [
+const secondary = [
   { href: '/magazine', label: 'Magazine' },
   { href: '/awards', label: 'Awards' },
   { href: '/events', label: 'Events' },
@@ -20,37 +27,90 @@ const resources = [
   { href: '/videos', label: 'Videos' },
   { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
   { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-  { href: '/contact-us', label: 'Contact Us' },
 
 ];
 
+const exclusives = [
+  { href: '/awards', label: 'Awards' },
+  { href: '/webinars', label: 'Webinars' },
+  { href: '/podcast', label: 'Podcasts' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/videos', label: 'Videos' },
+  { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+  { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+];
+
+const expertInsights = [
+  // { href: '/blogs', label: 'Blogs' },
+  { href: '/events', label: 'Events' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/whitepapers', label: 'White Papers' },
+  { href: '/blogs', label: 'Expert Columns' },
+  { href: '/profit-matters', label: 'Profit Matters' },
+];
+
+const utilities = [
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
+  { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
+];
+
+const mobileMenu = {
+  user,
+  primary: [
+    ...topics,
+  ],
+  secondary: [
+    ...secondary,
+    { href: '/events', label: 'Events' },
+    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/awards', label: 'Awards' },
+    { href: '/profit-matters', label: 'Profit Matters' },
+    { href: '/page/Subscribe-Links', label: 'Magazines' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref', label: 'Newsletters' },
+    { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  ],
+};
+
 const tertiaryItems = [
   {
+    href: '/page/Subscribe-Links',
+    label: 'Magazines',
+    icon: 'book',
+    forceLabel: true,
+  },
+  {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref',
-    label: 'Newsletter',
+    label: 'Newsletters',
     icon: 'mail',
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
+const tertiary = { items: [...tertiaryItems, ...user.items] };
+
 module.exports = {
+  type: 'navbar-c',
+  promos: [
+    {
+      title: subscribe.label,
+      callToAction: subscribe.label,
+      link: subscribe.href,
+    },
+  ],
+  user,
+  mobileMenu,
+  topics,
   primary: {
-    items: resources,
+    items: secondary,
   },
   secondary: {
     items: topics,
   },
-  tertiary: {
-    items: tertiaryItems,
-  },
-
+  tertiary,
   contexts: [
     {
       when: ['/warehousing'],
@@ -171,7 +231,7 @@ module.exports = {
     },
     {
       when: ['/awards'],
-      secondary: { items: resources },
+      secondary: { items: secondary },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -186,7 +246,7 @@ module.exports = {
     },
     {
       when: ['/podcasts'],
-      secondary: { items: resources },
+      secondary: { items: secondary },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -198,7 +258,7 @@ module.exports = {
     },
     {
       when: ['/multimedia'],
-      secondary: { items: resources },
+      secondary: { items: secondary },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -213,59 +273,38 @@ module.exports = {
     },
 
   ],
-
-  footer: {
-    items: [
-      { href: '/contact-us', label: 'Contact Us' },
-      { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-      { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-    ],
-  },
-  menu: [
-    {
+  toggleMenu: {
+    about: {
+      // label: 'About',
+      // items: utilities,
+    },
+    col1: {
       label: 'Topics',
       items: [
-        { href: '/warehousing', label: 'Warehousing' },
-        { href: '/transportation', label: 'Transportation' },
-        { href: '/software-technology', label: 'Software & Tech' },
-        { href: '/safety-security', label: 'Safety' },
-        { href: '/sustainability', label: 'Sustainability' },
-        { href: '/sourcing-procurement', label: 'Procurement' },
-        { href: '/professional-development', label: 'Prof Dev' },
-        { href: '/transportation/electrification', label: 'Electrification' },
-        { href: '/sourcing-procurement/reverse-logistics', label: 'Reverse Logistics' },
-        { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ...topics,
       ],
     },
-    {
-      label: 'Resources',
+    col2: {
+      label: 'Exclusives',
       items: [
-        { href: '/magazine', label: 'Magazines' },
-        { href: '/awards', label: 'Awards' },
-        { href: '/case-studies', label: 'Case Studies' },
-        { href: '/modex', label: 'MODEX' },
-        { href: '/events', label: 'Events' },
-        { href: '/webinars', label: 'Webinars' },
-        { href: 'http://www.supplychainlearningcenter.com/', label: 'Supply Chain Learning Center', target: '_blank' },
-        { href: '/podcasts', label: 'Podcasts' },
-        { href: '/premium-content', label: 'Premium Content' },
-        { href: '/videos', label: 'Videos' },
-        { href: '/blogs', label: 'Expert Columnists' },
-        { href: '/multimedia', label: 'Multimedia' },
-        { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
-        { href: '/20-year-anniversary', label: '20 Year Anniversary Coverage' },
+        ...exclusives,
       ],
     },
-    {
-      label: 'User Tools',
-      items: [
-        { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref', label: 'Newsletters', target: '_blank' },
-        { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-        { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-      ],
+    col3: {
+      label: 'Expert Insights',
+      items: expertInsights,
     },
-  ],
+    col4: {
+      label: 'secondary',
+      items: utilities,
+    },
+  },
+  footer: {
+    topics,
+    more: exclusives,
+    items: [
+      ...utilities,
+      { href: '/site-map', label: 'Site Map' },
+    ],
+  },
 };
