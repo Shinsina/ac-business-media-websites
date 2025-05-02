@@ -44,7 +44,8 @@ const expertInsights = [
   // { href: '/blogs', label: 'Blogs' },
   { href: '/events', label: 'Events' },
   { href: '/magazine', label: 'Magazine' },
-  { href: '/whitepapers', label: 'White Papers' },
+  { href: '/case-studies', label: 'Case Studies' },
+  { href: '/modex', label: 'MODEX' },
   { href: '/blogs', label: 'Expert Columns' },
   { href: '/profit-matters', label: 'Profit Matters' },
 ];
@@ -64,7 +65,8 @@ const mobileMenu = {
   secondary: [
     ...secondary,
     { href: '/events', label: 'Events' },
-    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/case-studies', label: 'Case Studies' },
+    { href: '/modex', label: 'MODEX' },
     { href: '/expert-columns', label: 'Expert Columns' },
     { href: '/awards', label: 'Awards' },
     { href: '/profit-matters', label: 'Profit Matters' },
