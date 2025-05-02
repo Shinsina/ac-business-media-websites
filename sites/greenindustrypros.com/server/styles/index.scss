@@ -42,8 +42,6 @@ $website-section-colors: (
 /*! critical:end|website-section.directory */
 // Will most likely move to sites.
 @import "@ac-business-media/package-global/scss/components/reveal-ad";
-/*! purgecss end ignore */
-/*! critical:end */
 
 .site-navbar {
   $self: &;
@@ -85,4 +83,10 @@ $website-section-colors: (
       }
     }
   }
+  & > .page-wrapper__website-section-name {
+    border-left: 4px solid $primary;
+    padding-left: 10px;
+  }
 }
+/*! purgecss end ignore */
+/*! critical:end */
