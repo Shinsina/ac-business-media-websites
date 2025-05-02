@@ -40,8 +40,6 @@ $theme-site-navbar-secondary-font-size: 12px !default;
 /*! critical:end|website-section.directory */
 // Will most likely move to sites.
 @import "@ac-business-media/package-global/scss/components/reveal-ad";
-/*! purgecss end ignore */
-/*! critical:end */
 
 .spec-guide-button {
   &--engine {
@@ -88,3 +86,11 @@ $theme-site-navbar-secondary-font-size: 12px !default;
     color: $theme-item-title-color;
   }
 }
+
+.website-section-header > .page-wrapper__website-section-name {
+  border-left: 4px solid $primary;
+  padding-left: 10px;
+}
+
+/*! purgecss end ignore */
+/*! critical:end */
