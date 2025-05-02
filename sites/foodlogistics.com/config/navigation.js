@@ -74,13 +74,6 @@ const mobileMenu = {
 
 const tertiaryItems = [
   {
-    href: 'https://foodlogistics.dragonforms.com/Flnew&pk=FL',
-    label: 'Magazine',
-    icon: 'book',
-    forceLabel: true,
-    target: '_blank',
-  },
-  {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FLprefs&pk=managepref',
     label: 'Newsletter',
     icon: 'mail',
