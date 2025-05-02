@@ -22,7 +22,7 @@ module.exports = {
     body: '<p>The Top Software & Technology Solutions award, formerly known as FL100+, and most recently, formerly known as Top Software & Technology Providers award, spotlights the top software and technology solutions in the supply chain space.</p>',
   },
   events: {
-    body: '<p>An outline of virtual and in-person events held by Supply & Demand Chain Executive and hosted by some of Supply & Demand Chain Executive\'s partners.</p>'
+    body: '<p>An outline of virtual and in-person events held by Supply & Demand Chain Executive and hosted by some of Supply & Demand Chain Executive\'s partners.</p>',
   },
   blogs: {
     body: '<p>Read up on the latest news and trends provided by the cold food chain\'s most prominent subject matter experts.</p>',
