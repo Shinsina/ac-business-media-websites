@@ -3,6 +3,7 @@ const events = require('./events');
 const gam = require('./gam');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
+const newsletter = require('./newsletter');
 const identityX = require('./identity-x');
 const omeda = require('./omeda');
 const omedaIdentityX = require('./omeda-identity-x');
@@ -24,6 +25,7 @@ module.exports = {
   gam,
   nativeX,
   navigation,
+  newsletter,
   omeda,
   omedaIdentityX,
   identityX,
