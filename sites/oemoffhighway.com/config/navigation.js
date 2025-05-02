@@ -26,16 +26,19 @@ const topics = [
 ];
 
 const secondary = [
-  { href: '/directory', label: 'Component Directory' },
-  { href: '/videos', label: 'Video Network' },
   { href: '/magazine', label: 'Magazine' },
-  { href: '/events', label: 'Events' },
   { href: '/podcasts', label: 'Podcasts' },
-  { href: '/premium-content', label: 'Premium Content' },
   { href: '/webinars', label: 'Webinars' },
+  { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/videos', label: 'Videos' },
+  { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/contact-us', label: 'Contact Us' },
 ];
 
 const exclusives = [
+  { href: '/directory', label: 'Component Directory' },
   { href: '/specguide', label: 'Spec Guides' },
   { href: '/premium-content', label: 'Premium Content' },
   { href: '/podcasts', label: 'Podcasts' },
@@ -44,16 +47,16 @@ const exclusives = [
 ];
 
 const expertInsights = [
-  { href: '/events', label: 'Events' },
+  { href: '/events', label: 'Events Calendar' },
   { href: '/magazine', label: 'Magazine' },
-  { href: '/whitepapers', label: 'White Papers' },
+  { href: '/media-center/whitepapers-ebooks', label: 'White Papers & eBooks' },
   { href: '/expert-columns', label: 'Expert Columns' },
   { href: '/awards', label: 'Awards' },
 ];
 
 const utilities = [
   { href: '/contact-us', label: 'Contact Us' },
-  { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
   { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
 ];
@@ -72,17 +75,11 @@ const mobileMenu = {
     { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
     { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
-    { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+    { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
   ],
 };
 
 const tertiaryItems = [
-  {
-    href: '/page/Subscribe-Links',
-    label: 'Magazines',
-    icon: 'book',
-    forceLabel: true,
-  },
   {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg',
     label: 'Newsletters',
