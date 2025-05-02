@@ -27,7 +27,7 @@ const secondary = [
   { href: '/videos', label: 'Videos' },
   { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
   { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-
+  { href: '/contact-us', label: 'Contact Us' },
 ];
 
 const exclusives = [
@@ -75,12 +75,6 @@ const mobileMenu = {
 };
 
 const tertiaryItems = [
-  {
-    href: '/page/Subscribe-Links',
-    label: 'Magazines',
-    icon: 'book',
-    forceLabel: true,
-  },
   {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref',
     label: 'Newsletters',
