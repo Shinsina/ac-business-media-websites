@@ -1,4 +1,5 @@
 const user = require('@ac-business-media/package-global/config/user');
+
 const snowProNav = 'https://img.greenindustrypros.com/files/base/acbm/gip/image/static/logo/SnowPro_Logo_horizontal-white.png?h=18&auto=format';
 
 const subscribe = {
