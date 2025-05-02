@@ -55,6 +55,11 @@ $website-section-colors: (
       }
     }
   }
+  &--secondary {
+    #{ $self }__link {
+      padding: 0 map-get($spacers, 2);
+    }
+  }
 }
 
 .website-section-header {

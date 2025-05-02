@@ -14,7 +14,7 @@ const withoutNativeXAlias = [];
 
 const simpleFeeds = [
   'awards/*',
-  'videos/*',
+  'videos',
   'podcasts/*',
   'expert-columns',
   'premium-content',
@@ -23,7 +23,7 @@ const simpleFeeds = [
 const withoutAdsAliases = [];
 
 module.exports = (app) => {
-  app.get('/:alias(podcasts|videos|awards)', withWebsiteSection({
+  app.get('/:alias(podcasts|awards)', withWebsiteSection({
     template: promoCards,
     queryFragment,
   }));

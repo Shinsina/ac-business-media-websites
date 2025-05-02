@@ -1,6 +1,5 @@
 const user = require('@ac-business-media/package-global/config/user');
-
-// const snowProMenu = 'https://img.greenindustrypros.com/files/base/acbm/gip/image/static/logo/SnowPro_Logo_horizontal-color.png?h=18&auto=format';
+const snowProNav = 'https://img.greenindustrypros.com/files/base/acbm/gip/image/static/logo/SnowPro_Logo_horizontal-white.png?h=18&auto=format';
 
 const subscribe = {
   href: '/subscribe',
@@ -15,7 +14,7 @@ const topics = [
   { href: '/mowing-maintenance', label: 'Mow & Maintenance' },
   { href: '/tree-ornamental', label: 'Tree Care' },
   { href: '/industry-updates', label: 'Industry Updates' },
-  // { href: '/snowpro', label: `<img src=${snowProNav} />` },
+  { href: '/snowpro', label: `<img src=${snowProNav} />` },
 ];
 
 const secondary = [
@@ -31,6 +30,9 @@ const secondary = [
 ];
 
 const exclusives = [
+  { href: '/awards', label: 'Awards' },
+  { href: '/events', label: 'Events' },
+  { href: '/magazine', label: 'Magazine' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/videos', label: 'Videos' },
   { href: '/webinars', label: 'Webinars' },
@@ -39,11 +41,7 @@ const exclusives = [
 
 const expertInsights = [
   // { href: '/blogs', label: 'Blogs' },
-  { href: '/events', label: 'Events' },
-  { href: '/magazine', label: 'Magazine' },
-  { href: '/whitepapers', label: 'White Papers' },
   { href: '/expert-columns', label: 'Expert Columns' },
-  { href: '/awards', label: 'Awards' },
   { href: '/profit-matters', label: 'Profit Matters' },
 ];
 
@@ -73,13 +71,6 @@ const mobileMenu = {
 };
 
 const tertiaryItems = [
-  {
-    href: 'https://acbm.dragonforms.com/GIPROSnew&pk=GIP',
-    label: 'Magazine',
-    icon: 'book',
-    forceLabel: true,
-    target: '_blank',
-  },
   {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=GIPROSprefs&pk=managepref',
     label: 'Newsletter',
