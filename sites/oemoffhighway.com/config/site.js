@@ -3,6 +3,7 @@ const specGuides = require('./spec-guides');
 const gam = require('./gam');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
+const newsletter = require('./newsletter');
 const identityX = require('./identity-x');
 const omedaIdentityX = require('./omeda-identity-x');
 const pageDetails = require('./page-details');
@@ -13,6 +14,7 @@ module.exports = {
   gam,
   nativeX,
   navigation,
+  newsletter,
   pageDetails,
   omeda,
   identityX,
