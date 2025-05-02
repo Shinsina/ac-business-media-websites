@@ -66,5 +66,10 @@ $theme-site-navbar-secondary-font-size-sm: 14px !default;
     }
   }
 }
+
+.website-section-header > .page-wrapper__website-section-name {
+  border-left: 4px solid $primary;
+  padding-left: 10px;
+}
 /*! purgecss end ignore */
 /*! critical:end */
