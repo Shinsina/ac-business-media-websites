@@ -3,6 +3,9 @@ module.exports = {
     title: 'Recommended Content',
     tocHeader: 'Select a Persona:',
   },
+  'awards/top-new-products': {
+    body: 'The Top New Products award highlights the top technologies engineering teams look for when designing new equipment.',
+  },
   'expert-columns': {
     body: 'Read the latest from our collection of expert columnists and contributors.',
   },
