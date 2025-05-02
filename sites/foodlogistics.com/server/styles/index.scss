@@ -45,3 +45,12 @@ $theme-site-navbar-secondary-font-size: 12px !default;
 @import "@ac-business-media/package-global/scss/components/reveal-ad";
 /*! purgecss end ignore */
 /*! critical:end */
+
+/*! purgecss start ignore */
+/*! critical:start */
+.website-section-header > .page-wrapper__website-section-name {
+  border-left: 4px solid $primary;
+  padding-left: 10px;
+}
+/*! purgecss end ignore */
+/*! critical:end *
