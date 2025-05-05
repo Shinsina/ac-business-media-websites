@@ -291,7 +291,7 @@ module.exports = {
       items: expertInsights,
     },
     col4: {
-      label: 'secondary',
+      label: 'Resources',
       items: utilities,
     },
   },
