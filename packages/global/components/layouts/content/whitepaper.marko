@@ -1,8 +1,7 @@
 import { getAsArray } from "@mindful-web/object-path";
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import getContentPreview from "@mindful-web/marko-web-theme-monorail/utils/get-content-preview";
-
-import { shouldOverlay } from "@mindful-web/marko-web-theme-monorail/utils/content-meter-helpers";
+import { shouldOverlay, restrictContentByReg } from "@mindful-web/marko-web-theme-monorail/utils/content-meter-helpers";
 
 $ const {
   site,
