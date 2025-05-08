@@ -58,7 +58,6 @@ module.exports = async (apolloClient, {
   recommendedParams,
   latestParams,
 } = {}) => {
-
   let topStory = await loadTopStoryContent(apolloClient);
   let topStoryIds = topStory.nodes.map((node) => node.id);
   // If no content is found for home/top-story repull for
@@ -78,6 +77,7 @@ module.exports = async (apolloClient, {
 
   const recommended = await loadRecommendedContent(apolloClient, {
     ...recommendedParams,
+    excludeContentIds: [...topStoryIds, ...featuredIds],
   });
 
   const recommendedIds = recommended.nodes.map((node) => node.id);
