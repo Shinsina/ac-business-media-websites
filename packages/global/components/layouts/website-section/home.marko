@@ -118,7 +118,7 @@ $ const promise = homePageTopStoriesLoader(apollo, {
             </@section>
 
             <!-- Mindful Recommened Content Block -->
-            <if(site.get("showHomeRecommendedBlock") === true)>
+            <if(site.get("homeRecommendedAlias"))>
               <@section|{ aliases }| modifiers=["first-sm"]>
                 <theme-gam-define-display-ad
                   name="top-leaderboard"
@@ -128,9 +128,13 @@ $ const promise = homePageTopStoriesLoader(apollo, {
               </@section>
 
               <@section>
-                <global-recommended-block section-alias=alias >
-                  <@native-x indexes=[3] name="default" aliases=aliases />
-                </global-recommended-block>
+                $ const recommendedParams = { queryFragment: clFragment, sectionAlias: site.get("homeRecommendedAlias"), limit: 4, requiresImage: true };
+                <marko-web-query|{ nodes: recommendedNodes }| name='website-scheduled-content' params=recommendedParams>
+                  <theme-content-card-deck-block cols=4 title="Recommended" nodes=recommendedNodes with-native-x=true>
+                    <@node image={ ar: "16:9" } ...input.node />
+                    <@native-x indexes=[3] name="default" aliases=input.aliases />
+                  </theme-content-card-deck-block>
+                </marko-web-query>
               </@section>
             </if>
 
