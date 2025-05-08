@@ -9,6 +9,7 @@ import homePageTopStoriesLoader from "@ac-business-media/package-global/loaders/
 
 $ const { config, site, pagination: p } = out.global;
 
+$ const homeRecommendedAlias = site.get("homeRecommendedAlias")
 $ const loader = getAsObject(input, "loader");
 $ const { id, alias, name, pageNode } = input;
 $ const sections = getAsArray(input, "sections");
@@ -25,10 +26,19 @@ $ const morePrefix = defaultValue(input.morePrefix, "More from");
 $ const promise = homePageTopStoriesLoader(apollo, {
   // topStoryParams = {},
   // featuredParams: { limit: 12 },
+  recommendedParams: {
+    ...(homeRecommendedAlias && { sectionAlias: homeRecommendedAlias }),
+  },
   latestParams: { limit: 6, excludeContentTypes: ["Contact", "Company", "Promotion"] },
 });
 <marko-web-resolve|{ resolved: sectionContent }| promise=promise>
-  $ const { topStory, featured, latest, ids } = sectionContent;
+  $ const {
+    topStory,
+    featured,
+    recommended,
+    latest,
+    ids
+  } = sectionContent;
   <theme-website-section-page id=id alias=alias name=name>
     <@head>
       <marko-web-resolve-page|{ data: section }| node=pageNode>
@@ -101,13 +111,10 @@ $ const promise = homePageTopStoriesLoader(apollo, {
                 </div>
                 <div class="col-lg-3">
                   <div class="mb-3">
-                    $ const featuredQueryParams = featured.nodes && featured.nodes.length !== 0 ? {} : { limit: 2, excludeContentIds: ids };
                     <theme-content-card-deck-block
                       title="Featured"
                       cols=1
                       nodes=featured.nodes
-                      query-params=featuredQueryParams
-                      alias="home/featured"
                       view-more=false
                     >
                       <@node with-section=false image={ ar: "16:9" } />
@@ -118,7 +125,7 @@ $ const promise = homePageTopStoriesLoader(apollo, {
             </@section>
 
             <!-- Mindful Recommened Content Block -->
-            <if(site.get("homeRecommendedAlias"))>
+            <if(homeRecommendedAlias && recommended.nodes && recommended.nodes.length)>
               <@section|{ aliases }| modifiers=["first-sm"]>
                 <theme-gam-define-display-ad
                   name="top-leaderboard"
@@ -128,13 +135,10 @@ $ const promise = homePageTopStoriesLoader(apollo, {
               </@section>
 
               <@section>
-                $ const recommendedParams = { queryFragment: clFragment, sectionAlias: site.get("homeRecommendedAlias"), limit: 4, requiresImage: true };
-                <marko-web-query|{ nodes: recommendedNodes }| name='website-scheduled-content' params=recommendedParams>
-                  <theme-content-card-deck-block cols=4 title="Recommended" nodes=recommendedNodes with-native-x=true>
-                    <@node image={ ar: "16:9" } ...input.node />
-                    <@native-x indexes=[3] name="default" aliases=input.aliases />
-                  </theme-content-card-deck-block>
-                </marko-web-query>
+                <theme-content-card-deck-block cols=4 title="Recommended" nodes=recommended.nodes with-native-x=true>
+                  <@node image={ ar: "16:9" } ...input.node />
+                  <@native-x indexes=[3] name="default" aliases=input.aliases />
+                </theme-content-card-deck-block>
               </@section>
             </if>
 
