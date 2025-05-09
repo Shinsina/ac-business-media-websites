@@ -88,7 +88,7 @@ module.exports = async (apolloClient, {
   });
   const latestIds = featured.nodes.map((node) => node.id);
 
-  const ids = [...topStoryIds, ...featuredIds, ...recommendedIds, ...latestIds,];
+  const ids = [...topStoryIds, ...featuredIds, ...recommendedIds, ...latestIds];
   return {
     topStory,
     featured,
