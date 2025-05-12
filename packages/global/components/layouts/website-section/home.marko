@@ -111,14 +111,16 @@ $ const promise = homePageTopStoriesLoader(apollo, {
                 </div>
                 <div class="col-lg-3">
                   <div class="mb-3">
-                    <theme-content-card-deck-block
-                      title="Featured"
-                      cols=1
-                      nodes=featured.nodes
-                      view-more=false
-                    >
-                      <@node with-section=false image={ ar: "16:9" } />
-                    </theme-content-card-deck-block>
+                    <if(featured.nodes && featured.nodes.length)>
+                      <theme-content-card-deck-block
+                        title="Featured"
+                        cols=1
+                        nodes=featured.nodes
+                        view-more=false
+                      >
+                        <@node with-section=false image={ ar: "16:9" } />
+                      </theme-content-card-deck-block>
+                    </if>
                   </div>
                 </div>
               </div>
