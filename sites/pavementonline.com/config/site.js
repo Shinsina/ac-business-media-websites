@@ -21,6 +21,7 @@ module.exports = {
   // Module configs
   useLinkInjectedBody: process.env.USE_LINK_INJECTED_BODY || true,
   showHomeVideoNetworkBlock: true,
+  homeRecommendedAlias: 'home/recommended',
   contentMeter,
   sectionFeed: {
     imageOptions: { w: 240, h: 135, ar: '16:9' },
@@ -46,7 +47,6 @@ module.exports = {
     id: '003355913687346718228:la4zrhjf2r9',
   },
   // Site configs
-  useRecommendedSectionAlias: true,
   idxNavItems: {
     enable: process.env.IDX_NAV_ENABLE || false,
   },

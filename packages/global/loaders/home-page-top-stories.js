@@ -28,6 +28,19 @@ const loadFeaturedContent = async (apolloClient, params = {}) => {
   });
 };
 
+const loadRecommendedContent = async (apolloClient, params = {}) => {
+  const defaults = {
+    limit: 4,
+    requiresImage: true,
+    queryFragment: defaultFragment,
+  };
+  if (!params.sectionAlias) return { nodes: [] };
+  return websiteScheduledContent(apolloClient, {
+    ...defaults,
+    ...params,
+  });
+};
+
 const loadLatestContent = async (apolloClient, params = {}) => {
   const defaults = {
     limit: 8,
@@ -42,6 +55,7 @@ const loadLatestContent = async (apolloClient, params = {}) => {
 module.exports = async (apolloClient, {
   topStoryParams,
   featuredParams,
+  recommendedParams,
   latestParams,
 } = {}) => {
   let topStory = await loadTopStoryContent(apolloClient);
@@ -61,16 +75,24 @@ module.exports = async (apolloClient, {
   });
   const featuredIds = featured.nodes.map((node) => node.id);
 
+  const recommended = await loadRecommendedContent(apolloClient, {
+    ...recommendedParams,
+    excludeContentIds: [...topStoryIds, ...featuredIds],
+  });
+
+  const recommendedIds = recommended.nodes.map((node) => node.id);
+
   const latest = await loadLatestContent(apolloClient, {
     ...latestParams,
-    excludeContentIds: [...topStoryIds, ...featuredIds],
+    excludeContentIds: [...topStoryIds, ...featuredIds, ...recommendedIds],
   });
   const latestIds = featured.nodes.map((node) => node.id);
 
-  const ids = [...topStoryIds, ...featuredIds, ...latestIds];
+  const ids = [...topStoryIds, ...featuredIds, ...recommendedIds, ...latestIds];
   return {
     topStory,
     featured,
+    recommended,
     latest,
     ids,
   };
