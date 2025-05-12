@@ -13,7 +13,7 @@ const pageDetails = require('./page-details');
 module.exports = {
   // module configs
   contentMeter,
-  showHomeRecommendedBlock: true,
+  homeRecommendedAlias: 'home/recommended',
   showHomeVideoNetworkBlock: true,
   sectionFeed: {
     imageOptions: { w: 240, h: 135, ar: '16:9' },
