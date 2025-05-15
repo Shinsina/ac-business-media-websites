@@ -28,6 +28,7 @@
     "@mindful-web/marko-web-identity-x": "^1.13.0",
     "@mindful-web/marko-web-inquiry": "^1.11.9",
     "@mindful-web/marko-web-leaders": "^1.12.3",
+    "@mindful-web/marko-web-mindful-ads": "^1.11.8",
     "@mindful-web/marko-web-native-x": "^1.11.9",
     "@mindful-web/marko-web-omeda": "^1.11.9",
     "@mindful-web/marko-web-omeda-identity-x": "^1.13.0",

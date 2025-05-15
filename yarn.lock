@@ -924,6 +924,14 @@
     "@mindful-web/object-path" "^1.11.9"
     object-path "^0.11.8"
 
+"@mindful-web/marko-web-mindful-ads@^1.11.8":
+  version "1.11.9"
+  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-mindful-ads/-/marko-web-mindful-ads-1.11.9.tgz#deb365fa27f3c7fae2605797f6cf9ef0d931fd4c"
+  integrity sha512-zkrkLWNxSwssVPE8PJxDxdOoF7kKeCyHHV+r330X4tCE/F5atlhRSfoeSYuZlMf1bFUfjPZrMXDK35HmjnV0nA==
+  dependencies:
+    "@mindful-web/utils" "^1.11.9"
+    node-fetch "^2.6.9"
+
 "@mindful-web/marko-web-native-x@^1.11.9":
   version "1.11.9"
   resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-native-x/-/marko-web-native-x-1.11.9.tgz#e7088168b8c54e23a8ba075d24b1381d8cdae42d"
@@ -8475,7 +8483,6 @@ postcss-convert-values@^5.1.3:
 
 postcss-critical-split@mrnocreativity/postcss-critical-split#51bb6d62bc75d635e32dcce90f30ba3ef6299081:
   version "2.5.3"
-  uid "51bb6d62bc75d635e32dcce90f30ba3ef6299081"
   resolved "https://codeload.github.com/mrnocreativity/postcss-critical-split/tar.gz/51bb6d62bc75d635e32dcce90f30ba3ef6299081"
 
 postcss-discard-comments@^5.1.2:

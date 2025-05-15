@@ -1,0 +1,134 @@
+$prestitial-aspect-ratio: 1 !default;
+#prestitialAdContainer {
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  #overlayWrapper {
+    position: fixed;
+    z-index: 2147483646;
+    top: 0px;
+    left: 0px;
+    margin: 0px;
+    padding: 0px;
+    width: 100%;
+    height: 100%;
+    background: #333;
+    background: rgba(51, 51, 51, 0.85);
+    text-align: center;
+  }
+
+  #overlayHeader {
+    margin: 0;
+    padding: 0;
+    text-align: left;
+    background: #212121;
+    border-bottom: 3px solid #0c4f2b;
+    position: absolute;
+    z-index: 2147483647;
+    top: 0;
+    left: 0;
+    width: 100%;
+    > div:first-child {
+      float: right;
+      font-family: Arial;
+      margin-top:  5px;
+      margin-right: 20px;
+      a {
+        color: $white;
+        font-size: 20px;
+        line-height: 35px;
+        span {
+          font-size: 27px;
+        }
+      }
+      > span {
+        color: $white;
+        font-size: 12px;
+      }
+    }
+    .site-navbar__logo {
+      margin: 15px;
+    }
+  }
+  #overlayOuter {
+    margin: 0 auto;
+    padding: 0;
+    width: 500px;
+    max-width: 100%;
+    > div:first-child {
+      margin: 5px;
+      padding: 0;
+      height: 40px;
+      overflow: hidden;
+      text-align: right;
+      font-family: Arial;
+      width: 100%;
+      #overlayHeaderMobile {
+        margin: 10px 5px 0 5px;
+        overflow: hidden;
+        > a:first-child {
+          color: $white;
+          font-size: 17px;
+          line-height: 30px;
+          display: block;
+          float: right;
+        }
+        > a + a {
+          color: $white;
+          font-size: 14px;
+          line-height: 24px;
+          display: block;
+          width: 26px;
+          height: 26px;
+          text-decoration: none;
+          border: solid 2px $white;
+          -webkit-border-radius: 15px;
+          -moz-border-radius: 15px;
+          border-radius: 15px;
+          float: left;
+          text-align: center;
+          font-weight: bold;
+          overflow: hidden;
+          font-family: Verdana;
+        }
+      }
+    }
+    #overlayHolder {
+      font-family: Arial;
+      font-size: 12px;
+      width: calc(100% - 40px);
+      max-width: 500px;
+      max-height: 500px;
+      height: calc(100% - 40px);
+      aspect-ratio: $prestitial-aspect-ratio;
+      overflow: hidden;
+      text-align: left;
+      margin: 0px auto;
+      padding: 0;
+      background: $white;
+      > div,
+      > div img {
+        width: 100%;
+        height: auto;
+        aspect-ratio: $prestitial-aspect-ratio;
+      }
+    }
+    margin-top: 0;
+    @media (min-height: 500px) {
+      margin-top: calc(50Vh - 250px);
+    }
+  }
+
+  #overlayHeaderMobile {
+    display:none;
+  }
+  @media (max-width: 960px) {
+    #overlayHeader {
+      display: none;
+    }
+    #overlayHeaderMobile {
+      display:block;
+    }
+  }
+}
