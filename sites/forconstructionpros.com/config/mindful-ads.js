@@ -2,9 +2,9 @@ const configure = require('@ac-business-media/package-global/config/mindful-ads'
 
 module.exports = configure({
   adUnits: {
-    ...(process.env.WITH_PRESTITIAL === 'true' && {
+    ...(process.env.MINDFUL_PRESTITIAL_ID !== '' && {
       prestitial: {
-        _id: '68264ca9cde29b9b61c6ddac',
+        _id: process.env.MINDFUL_PRESTITIAL_ID,
         templateName: 'PRESTITIAL',
         cookieExperation: 4,
         sizes: ['500x500'],
