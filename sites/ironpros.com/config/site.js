@@ -1,6 +1,7 @@
 const corporate = require('@ac-business-media/package-global/config/corporate');
 const contentMeter = require('./content-meter');
 const identityX = require('./identity-x');
+const mindfulAds = require('./mindful-ads');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const omeda = require('./omeda');
@@ -18,6 +19,7 @@ module.exports = {
   useLinkInjectedBody: false,
   contentMeter,
   identityX,
+  mindfulAds,
   nativeX,
   navigation,
   omeda,
