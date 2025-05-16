@@ -49,6 +49,7 @@ $prestitial-aspect-ratio: 1 !default;
     }
     .site-navbar__logo {
       margin: 15px;
+      filter: brightness(0) invert(1);
     }
   }
   #overlayOuter {
