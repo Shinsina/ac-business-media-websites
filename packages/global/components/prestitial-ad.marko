@@ -17,7 +17,7 @@ $ const log = logger(debug);
 
 $ if (debug) log('website-banner-fetch input', input);
 
-<if(!hasCookie && adUnit)>
+<if(!hasCookie && adUnit && adUnitId)>
   <marko-web-resolve|{ resolved }| promise=fetchAds({
     adUnitId,
     debug,
