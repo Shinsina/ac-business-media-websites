@@ -32,7 +32,6 @@ x-env-defaults: &env
   NATIVEX_SERVE_URI: ${NATIVEX_SERVE_URI-}
   ENABLE_CONTEXT_GATING: ${ENABLE_CONTEXT_GATING-false}
   IDX_CONTENT_DOWNLOAD_MAXAGE: ${IDX_CONTENT_DOWNLOAD_MAXAGE-}
-  MINDFUL_PRESTITIAL_ID: ${MINDFUL_PRESTITIAL_ID-}
 
 x-env-tauron: &env-tauron
   GRAPHQL_URI: ${GRAPHQL_URI-https://tauron.graphql.mindful-web.parameter1.com}
