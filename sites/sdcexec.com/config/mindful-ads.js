@@ -1,5 +1,5 @@
 const configure = require('@ac-business-media/package-global/config/mindful-ads');
-console.log('wtf: ', process.env.MINDFUL_PRESTITIAL_ID)
+
 module.exports = configure({
   adUnits: {
     ...(process.env.MINDFUL_PRESTITIAL_ID !== '' && {
