@@ -14,6 +14,7 @@ const components = require('./components');
 const fragments = require('./fragments');
 const sharedRoutes = require('./routes');
 const paginated = require('./middleware/paginated');
+const cookieState = require('./middleware/cookie-state');
 // const omedaConfig = require('./config/omeda');
 const redirectHandler = require('./redirect-handler');
 const idxRouteTemplates = require('./templates/user');
@@ -56,6 +57,9 @@ module.exports = (options = {}) => {
 
       // Use paginated middleware
       app.use(htmlSitemapPagination());
+
+      // Use cookieState middleware
+      app.use(cookieState());
 
       // Setup IdentityX + Omeda
       const idxConfig = getAsObject(options, 'siteConfig.identityX');

@@ -58,5 +58,11 @@
   },
   "<iron-site-header>": {
     "template": "./iron-site-header.marko"
+  },
+  "<global-out-of-page-ads>": {
+    "template": "./out-of-page-ads.marko"
+  },
+  "<global-prestitial-ad>": {
+    "template": "./prestitial-ad.marko"
   }
 }

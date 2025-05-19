@@ -23,6 +23,9 @@ $ const pageWrapperModifiers = defaultValue(input.pageWrapperModifiers, []);
     </marko-web-resolve-page>
     <${input.head} />
   </@head>
+  <@above-container>
+    <global-out-of-page-ads page-node=pageNode />
+  </@above-container>
   <@page>
     <marko-web-resolve-page|{ data: section }| node=pageNode>
       <marko-web-p1-events-track-website-section-scroll-depth

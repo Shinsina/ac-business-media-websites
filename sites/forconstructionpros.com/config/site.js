@@ -3,6 +3,7 @@ const specGuides = require('@ac-business-media/package-global/config/spec-guides
 const contentMeter = require('./content-meter');
 const gam = require('./gam');
 const identityX = require('./identity-x');
+const mindfulAds = require('./mindful-ads');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const newsletter = require('./newsletter');
@@ -26,6 +27,7 @@ module.exports = {
   // Module configs
   useLinkInjectedBody: process.env.USE_LINK_INJECTED_BODY || true,
   contentMeter,
+  mindfulAds,
   homeRecommendedAlias: 'home/recommended',
   showHomeVideoNetworkBlock: true,
   sectionFeed: {

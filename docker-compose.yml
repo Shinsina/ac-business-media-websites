@@ -32,6 +32,7 @@ x-env-defaults: &env
   NATIVEX_SERVE_URI: ${NATIVEX_SERVE_URI-}
   ENABLE_CONTEXT_GATING: ${ENABLE_CONTEXT_GATING-false}
   IDX_CONTENT_DOWNLOAD_MAXAGE: ${IDX_CONTENT_DOWNLOAD_MAXAGE-}
+  MINDFUL_PRESTITIAL_ID: ${MINDFUL_PRESTITIAL_ID-}
 
 x-env-tauron: &env-tauron
   GRAPHQL_URI: ${GRAPHQL_URI-https://tauron.graphql.mindful-web.parameter1.com}
@@ -159,6 +160,7 @@ services:
       LIVERELOAD_PORT: 19721
       OMEDA_INPUT_ID: ${FCP_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-fcp.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${FCP_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-fcp.dev.parameter1.com
     ports:
       - "9721:80"
@@ -168,7 +170,7 @@ services:
     <<: *site-cmd
     working_dir: /root/sites/ironpros.com
     environment:
-      <<: [*env, *env-tauron]
+      <<: *env
       PORT: 80
       EXPOSED_PORT: 9723
       LIVERELOAD_PORT: 19723
@@ -176,6 +178,7 @@ services:
       IRONPROS_PRODUCT_SPECS_SERVICE_URL: ${IRONPROS_PRODUCT_SPECS_SERVICE_URL-http://ironpros-product-specs}
       BASE_BROWSE_GRAPHQL_URI: ${IP_BASE_BROWSE_GRAPHQL_URI-https://browse.tauron.mindful-web.parameter1.com/graphql}
       HOST: www-acbm-ip.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${IP_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-ip.dev.parameter1.com
     ports:
       - "9723:80"
@@ -211,6 +214,7 @@ services:
       LIVERELOAD_PORT: 19722
       OMEDA_INPUT_ID: ${ACON_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-acon.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${ACON_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-acon.dev.parameter1.com
     ports:
       - "9722:80"
@@ -226,6 +230,7 @@ services:
       LIVERELOAD_PORT: 19723
       OMEDA_INPUT_ID: ${PVM_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-pvm.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${PVM_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-pvm.dev.parameter1.com
     ports:
       - "9723:80"

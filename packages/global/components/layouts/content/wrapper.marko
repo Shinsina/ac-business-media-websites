@@ -33,6 +33,11 @@ $ const fixedAdBottom = defaultValue(input.fixedAdBottom, true);
       </global-gam-content-targeting>
     </marko-web-resolve-page>
   </@head>
+  <if(withAds)>
+    <@above-container>
+      <global-out-of-page-ads page-node=pageNode />
+    </@above-container>
+  </if>
   <@page>
     <marko-web-resolve-page|{ data: content }| node=pageNode>
       <if(!withAds)>
