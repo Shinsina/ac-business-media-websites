@@ -115,6 +115,7 @@ services:
       LIVERELOAD_PORT: 19713
       OMEDA_INPUT_ID: ${FL_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-fl.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${FL_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-fl.dev.parameter1.com
     ports:
       - "9713:80"
