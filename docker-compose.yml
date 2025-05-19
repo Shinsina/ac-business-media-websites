@@ -101,6 +101,7 @@ services:
       LIVERELOAD_PORT: 19711
       OMEDA_INPUT_ID: ${SDC_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-sdc.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${SDC_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-sdc.dev.parameter1.com
     ports:
       - "9711:80"
