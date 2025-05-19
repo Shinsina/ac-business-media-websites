@@ -133,6 +133,7 @@ services:
       LIVERELOAD_PORT: 19714
       OMEDA_INPUT_ID: ${OEM_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-oem.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${OEM_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-oem.dev.parameter1.com
     ports:
       - "9714:80"

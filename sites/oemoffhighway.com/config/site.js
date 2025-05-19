@@ -1,6 +1,7 @@
 const omeda = require('./omeda');
 const specGuides = require('./spec-guides');
 const gam = require('./gam');
+const mindfulAds = require('./mindful-ads');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const newsletter = require('./newsletter');
@@ -12,6 +13,7 @@ module.exports = {
   // module configs
   specGuides,
   gam,
+  mindfulAds,
   nativeX,
   navigation,
   newsletter,
