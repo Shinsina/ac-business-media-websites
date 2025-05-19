@@ -1,6 +1,7 @@
 const contentMeter = require('./content-meter');
 const events = require('./events');
 const gam = require('./gam');
+const mindfulAds = require('./mindful-ads');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
 const newsletter = require('./newsletter');
@@ -23,6 +24,7 @@ module.exports = {
   pageDetails,
   events,
   gam,
+  mindfulAds,
   nativeX,
   navigation,
   newsletter,
