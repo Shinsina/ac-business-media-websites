@@ -47,7 +47,6 @@ const expertInsights = [
   { href: '/case-studies', label: 'Case Studies' },
   { href: '/modex', label: 'MODEX' },
   { href: '/blogs', label: 'Expert Columns' },
-  { href: '/profit-matters', label: 'Profit Matters' },
 ];
 
 const utilities = [
@@ -69,7 +68,6 @@ const mobileMenu = {
     { href: '/modex', label: 'MODEX' },
     { href: '/expert-columns', label: 'Expert Columns' },
     { href: '/awards', label: 'Awards' },
-    { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
     { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref', label: 'Newsletters' },
     { href: 'http://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
