@@ -23,6 +23,7 @@ module.exports = {
   },
   pageDetails,
   events,
+  expertColumnsGuidelineId: 22236084,
   gam,
   mindfulAds,
   nativeX,
