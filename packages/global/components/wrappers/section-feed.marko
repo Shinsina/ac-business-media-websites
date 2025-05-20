@@ -1,12 +1,11 @@
 import defaultValue from "@mindful-web/marko-core/utils/default-value";
-import { get } from "@mindful-web/object-path";
 import queryFragment from "@mindful-web/marko-web-theme-monorail/graphql/fragments/section-feed-block";
 
 $ const {
-  config,
   pagination: p,
   req,
-  GAM
+  GAM,
+  site,
 } = out.global;
 
 $ const withPagination = defaultValue(input.withPagination, true);
@@ -88,11 +87,10 @@ $ const params = { ...queryParams, limit, skip };
             $ const adName = index === 0 ? input.adName || "top-rotation" : input.adName || "rotation";
             $ const flowInput = (index === 0 && aboveTheFold) ? { ...input.flow, lazyload: false } : input.flow;
             $ const nativeX = index === 0 ? input.nativeX : undefined;
-            <if((input.alias === "expert-columns") && get(config, "websiteContext.id") === '53ca8d671784f8066eb2c949')>
-              <marko-web-query|{ nodes }| name="website-optioned-content" params={
+            <if((input.alias === "expert-columns") && site.get("expertColumnsGuidlineId"))>
+              <marko-web-query|{ nodes }| name="website-scheduled-content" params={
                 queryFragment,
-                optionName: ["Standard", "Pinned"],
-                includeContentIds: [22106209]
+                includeContentIds: [site.get("expertColumnsGuidlineId")]
                 }
               >
                 $ const finalNodeGroup = isLast ? nodeGroup : [...nodes, ...nodeGroup];

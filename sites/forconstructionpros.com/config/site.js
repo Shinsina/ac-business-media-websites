@@ -35,6 +35,7 @@ module.exports = {
     mobileImageOptions: { w: 240, h: 135, ar: '16:9' },
     modifiers: ['section-feed-mobile-cards'],
   },
+  expertColumnsGuidlineId: 22106209,
   gam,
   identityX,
   nativeX,
