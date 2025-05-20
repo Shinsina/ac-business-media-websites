@@ -25,7 +25,7 @@ module.exports = {
     body: '<p>An outline of virtual and in-person events held by Supply & Demand Chain Executive and hosted by some of Supply & Demand Chain Executive\'s partners.</p>',
   },
   blogs: {
-    body: '<p>Read up on the latest news and trends provided by the cold food chain\'s most prominent subject matter experts.</p>',
+    body: '<p>Check out the guidelines to submit contributed content to Supply & Demand Chain Executive, www.SDCExec.com.</p>',
   },
   webinars: {
     body: '<p>Register today and stay on top of the latest trends and best practices of the entire global supply chain.</p>',
