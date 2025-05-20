@@ -15,6 +15,7 @@ const defaults = {
 
 module.exports = {
   // uses inline omeda form
+  externalUrl: 'https://acbusiness.dragonforms.com/loading.do?omedasite=SDCEprefs&pk=managepref',
   signupBanner: {
     ...defaults,
     // imagePath: 'files/base/acbm/fcp/image/static/newsletter-pushdown/fg-full.png',
