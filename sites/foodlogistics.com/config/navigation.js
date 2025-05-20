@@ -44,7 +44,7 @@ const expertInsights = [
   { href: '/magazine', label: 'Magazine' },
   { href: '/case-studies', label: 'Case Studies' },
   { href: '/modex', label: 'MODEX' },
-  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/blogs', label: 'Expert Columns' },
   { href: '/awards', label: 'Awards' },
 ];
 
@@ -66,7 +66,7 @@ const mobileMenu = {
     { href: '/events', label: 'Events' },
     { href: '/case-studies', label: 'Case Studies' },
     { href: '/modex', label: 'MODEX' },
-    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/blogs', label: 'Expert Columns' },
     { href: '/awards', label: 'Awards' },
     { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
