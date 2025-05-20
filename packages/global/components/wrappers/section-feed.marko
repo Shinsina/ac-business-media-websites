@@ -87,10 +87,10 @@ $ const params = { ...queryParams, limit, skip };
             $ const adName = index === 0 ? input.adName || "top-rotation" : input.adName || "rotation";
             $ const flowInput = (index === 0 && aboveTheFold) ? { ...input.flow, lazyload: false } : input.flow;
             $ const nativeX = index === 0 ? input.nativeX : undefined;
-            <if((input.alias === "expert-columns") && site.get("expertColumnsGuidlineId"))>
+            <if((input.alias === "expert-columns") && site.get("expertColumnsGuidelineId"))>
               <marko-web-query|{ nodes }| name="website-scheduled-content" params={
                 queryFragment,
-                includeContentIds: [site.get("expertColumnsGuidlineId")]
+                includeContentIds: [site.get("expertColumnsGuidelineId")]
                 }
               >
                 $ const finalNodeGroup = isLast ? nodeGroup : [...nodes, ...nodeGroup];
