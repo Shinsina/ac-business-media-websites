@@ -13,7 +13,7 @@ const pageDetails = require('./page-details');
 
 module.exports = {
   // module configs
-  expertColumnsGuidlineId: 21110833,
+  expertColumnsGuidelineId: 21110833,
   gam,
   mindfulAds,
   nativeX,
