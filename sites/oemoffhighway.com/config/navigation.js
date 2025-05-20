@@ -26,7 +26,6 @@ const topics = [
 ];
 
 const secondary = [
-  { href: '/magazine', label: 'Magazine' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/webinars', label: 'Webinars' },
   { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
@@ -39,7 +38,8 @@ const secondary = [
 
 const exclusives = [
   { href: '/directory', label: 'Component Directory' },
-  { href: '/specguide', label: 'Spec Guides' },
+  { href: '/specguide', label: 'Spec Guide' },
+  { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
   { href: '/premium-content', label: 'Premium Content' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/videos', label: 'Videos' },
@@ -74,14 +74,14 @@ const mobileMenu = {
     { href: '/awards', label: 'Awards' },
     { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
-    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref', label: 'Newsletters' },
     { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
   ],
 };
 
 const tertiaryItems = [
   {
-    href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg',
+    href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref',
     label: 'Newsletters',
     icon: 'mail',
     forceLabel: true,
