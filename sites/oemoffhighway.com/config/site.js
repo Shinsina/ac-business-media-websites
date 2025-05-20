@@ -12,6 +12,7 @@ const pageDetails = require('./page-details');
 module.exports = {
   // module configs
   specGuides,
+  expertColumnsGuidelineId: 22118514,
   gam,
   mindfulAds,
   nativeX,
