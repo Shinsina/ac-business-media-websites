@@ -12,8 +12,6 @@ const topics = [
   { href: '/safety', label: 'Safety' },
   { href: '/sustainability', label: 'Sustainability' },
   { href: '/professional-development', label: 'Prof Dev' },
-  { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
-  { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
 ];
 
 const secondary = [
@@ -31,9 +29,12 @@ const secondary = [
 ];
 
 const exclusives = [
+  { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
   { href: '/podcasts', label: 'Podcasts' },
+  { href: '/premium-content', label: 'Premium Content' },
   { href: '/videos', label: 'Videos' },
   { href: '/webinars', label: 'Webinars' },
+  { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   // { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
 ];
 
@@ -45,12 +46,10 @@ const expertInsights = [
   { href: '/modex', label: 'MODEX' },
   { href: '/expert-columns', label: 'Expert Columns' },
   { href: '/awards', label: 'Awards' },
-  { href: '/profit-matters', label: 'Profit Matters' },
 ];
 
 const utilities = [
   { href: '/contact-us', label: 'Contact Us' },
-  { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
   { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
 ];
@@ -59,6 +58,8 @@ const mobileMenu = {
   user,
   primary: [
     ...topics,
+    { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+    { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
   ],
   secondary: [
     ...secondary,
@@ -69,7 +70,7 @@ const mobileMenu = {
     { href: '/awards', label: 'Awards' },
     { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
-    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FLprefs&pk=managepref', label: 'Newsletters' },
     { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   ],
 };
@@ -97,18 +98,32 @@ module.exports = {
   ],
   user,
   mobileMenu,
-  topics,
+  topics: [
+    ...topics,
+    { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+    { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+  ],
   primary: {
     items: secondary,
   },
   secondary: {
-    items: topics,
+    items: [
+      ...topics,
+      { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+      { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+    ],
   },
   tertiary,
   contexts: [
     {
       when: ['/warehousing'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -127,7 +142,13 @@ module.exports = {
     },
     {
       when: ['/transportation'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -147,7 +168,13 @@ module.exports = {
     },
     {
       when: ['/software-technology'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -164,7 +191,13 @@ module.exports = {
     },
     {
       when: ['/safety'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -180,7 +213,13 @@ module.exports = {
     },
     {
       when: ['/sustainability'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -197,7 +236,13 @@ module.exports = {
     },
     {
       when: ['/professional-development'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -212,7 +257,13 @@ module.exports = {
     },
     {
       when: ['/awards'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -228,7 +279,13 @@ module.exports = {
     },
     {
       when: ['/podcasts'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -240,7 +297,13 @@ module.exports = {
     },
     {
       when: ['/multimedia'],
-      secondary: { items: topics },
+      secondary: {
+        items: [
+          ...topics,
+          { href: 'https://www.scnsummit.com/', label: 'SCN Summit', target: '_blank' },
+          { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+        ],
+      },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -264,6 +327,7 @@ module.exports = {
       label: 'Topics',
       items: [
         ...topics,
+        { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
       ],
     },
     col2: {
@@ -285,6 +349,7 @@ module.exports = {
     topics,
     more: exclusives,
     items: [
+      ...exclusives,
       ...utilities,
       { href: '/site-map', label: 'Site Map' },
     ],
