@@ -19,36 +19,35 @@ const topics = [
 ];
 
 const secondary = [
-  { href: '/magazine', label: 'Magazine' },
   { href: '/awards', label: 'Awards' },
   { href: '/videos', label: 'Videos' },
   { href: '/expert-columns', label: 'Expert Columns' },
   { href: '/webinars', label: 'Webinars' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
-  { href: '/advertise', label: 'Advertise' },
+  { href: '/https://www.landscapenetworkmediakit.com/', label: 'Advertise' },
   { href: '/contact-us', label: 'Contact Us' },
 ];
 
 const exclusives = [
   { href: '/awards', label: 'Awards' },
   { href: '/events', label: 'Events' },
+  { href: '/directory', label: 'Directory' },
   { href: '/magazine', label: 'Magazine' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/videos', label: 'Videos' },
   { href: '/webinars', label: 'Webinars' },
-  // { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  // { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
 ];
 
 const expertInsights = [
   // { href: '/blogs', label: 'Blogs' },
   { href: '/expert-columns', label: 'Expert Columns' },
-  { href: '/profit-matters', label: 'Profit Matters' },
 ];
 
 const utilities = [
   { href: '/contact-us', label: 'Contact Us' },
-  { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
   { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
 ];
@@ -64,10 +63,9 @@ const mobileMenu = {
     { href: '/whitepapers', label: 'White Papers' },
     { href: '/expert-columns', label: 'Expert Columns' },
     { href: '/awards', label: 'Awards' },
-    { href: '/profit-matters', label: 'Profit Matters' },
     { href: '/page/Subscribe-Links', label: 'Magazines' },
     { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
-    { href: 'https://www.supplychainnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+    { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
   ],
 };
 
