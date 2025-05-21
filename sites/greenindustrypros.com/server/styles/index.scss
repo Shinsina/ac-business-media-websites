@@ -59,6 +59,18 @@ $website-section-colors: (
     }
   }
 }
+.site-menu {
+  $self: &;
+  &__contents-mobile {
+    #{ $self }__item {
+      a[href="/snowpro"] {
+        img {
+          filter: invert(1);
+        }
+      }
+    }
+  }
+}
 
 .website-section-header {
   align-items: center;
