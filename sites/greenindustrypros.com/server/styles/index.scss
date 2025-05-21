@@ -61,6 +61,7 @@ $website-section-colors: (
 }
 .site-menu {
   $self: &;
+  &__contents-desktop,
   &__contents-mobile {
     #{ $self }__item {
       a[href="/snowpro"] {
