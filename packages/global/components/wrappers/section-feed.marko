@@ -87,7 +87,7 @@ $ const params = { ...queryParams, limit, skip };
             $ const adName = index === 0 ? input.adName || "top-rotation" : input.adName || "rotation";
             $ const flowInput = (index === 0 && aboveTheFold) ? { ...input.flow, lazyload: false } : input.flow;
             $ const nativeX = index === 0 ? input.nativeX : undefined;
-            <if((input.alias === "expert-columns") && site.get("expertColumnsGuidelineId"))>
+            <if((input.alias === "expert-columns" || input.alias === "blogs") && site.get("expertColumnsGuidelineId"))>
               <marko-web-query|{ nodes }| name="website-scheduled-content" params={
                 queryFragment,
                 includeContentIds: [site.get("expertColumnsGuidelineId")]
@@ -160,18 +160,43 @@ $ const params = { ...queryParams, limit, skip };
             $ const adName = index === 0 ? input.adName || "top-rotation" : input.adName || "rotation";
             $ const flowInput = (index === 0 && aboveTheFold) ? { ...input.flow, lazyload: false } : input.flow;
             $ const nativeX = index === 0 ? input.nativeX : undefined;
-            <section-feed-flow
-              nodes=nodeGroup
-              header=header
-              modifiers=modifiers
-              node=input.node
-              node-list=input.nodeList
-              aliases=input.aliases
-              flow=flowInput
-              with-ads=(!isLast && withFeedAds)
-              ad-name=adName
-              native-x=nativeX
-            />
+            <if((input.alias === "expert-columns" || input.alias === "blogs") && site.get("expertColumnsGuidelineId"))>
+              <marko-web-query|{ nodes }| name="website-scheduled-content" params={
+                queryFragment,
+                includeContentIds: [site.get("expertColumnsGuidelineId")]
+                }
+                collapsible=false
+              >
+                $ const finalNodeGroup = isLast ? nodeGroup : [...nodes, ...nodeGroup];
+                <section-feed-flow
+                  nodes=finalNodeGroup
+                  header=header
+                  modifiers=modifiers
+                  node=input.node
+                  node-list=input.nodeList
+                  aliases=input.aliases
+                  flow=flowInput
+                  with-ads=(!isLast && withFeedAds)
+                  ad-name=adName
+                  native-x=nativeX
+                />
+
+              </marko-web-query>
+            </if>
+            <else>
+              <section-feed-flow
+                nodes=nodeGroup
+                header=header
+                modifiers=modifiers
+                node=input.node
+                node-list=input.nodeList
+                aliases=input.aliases
+                flow=flowInput
+                with-ads=(!isLast && withFeedAds)
+                ad-name=adName
+                native-x=nativeX
+              />
+            </else>
           </for>
           <if(withPagination)>
             <theme-section-feed-block|{ totalCount }| alias=input.alias query-name=queryName count-only=true>
