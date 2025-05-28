@@ -1,8 +1,19 @@
+$theme-site-header-breakpoints: (
+  hide-primary: 1100px,
+  hide-secondary: 700px,
+  small-logo: 775px,
+  small-text-primary: 0,
+  small-text-secondary: 830px
+);
+
 $primary: #86bc3a;
 $secondary: #495057;
 $light: #e9ecef;
 $dark: #212529;
 $info: #6c757d;
+
+
+$skin-block-header-overline-color: $dark;
 
 $theme-site-navbar-secondary-bg-color: #212121;
 $theme-site-navbar-primary-bg-color: #000;
@@ -23,7 +34,14 @@ $website-section-colors: (
   snowpro: #7ec0ea
 );
 
-@import "@ac-business-media/refresh-theme/scss/theme";
+@import "@ac-business-media/package-global/scss/core";
+
+/*! purgecss start ignore */
+/*! critical:start|website-section.directory */
+@import "@ac-business-media/package-global/scss/components/directory-static";
+/*! critical:end|website-section.directory */
+// Will most likely move to sites.
+@import "@ac-business-media/package-global/scss/components/reveal-ad";
 
 .site-navbar {
   $self: &;
@@ -32,6 +50,24 @@ $website-section-colors: (
     #{ $self } {
       &__link--active {
         color: $primary;
+      }
+    }
+  }
+  &--secondary {
+    #{ $self }__link {
+      padding: 0 map-get($spacers, 2);
+    }
+  }
+}
+.site-menu {
+  $self: &;
+  &__contents-desktop,
+  &__contents-mobile {
+    #{ $self }__item {
+      a[href="/snowpro"] {
+        img {
+          filter: invert(1);
+        }
       }
     }
   }
@@ -60,4 +96,10 @@ $website-section-colors: (
       }
     }
   }
+  & > .page-wrapper__website-section-name {
+    border-left: 4px solid $primary;
+    padding-left: 10px;
+  }
 }
+/*! purgecss end ignore */
+/*! critical:end */

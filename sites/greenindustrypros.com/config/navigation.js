@@ -1,5 +1,11 @@
+const user = require('@ac-business-media/package-global/config/user');
+
 const snowProNav = 'https://img.greenindustrypros.com/files/base/acbm/gip/image/static/logo/SnowPro_Logo_horizontal-white.png?h=18&auto=format';
-const snowProMenu = 'https://img.greenindustrypros.com/files/base/acbm/gip/image/static/logo/SnowPro_Logo_horizontal-color.png?h=18&auto=format';
+
+const subscribe = {
+  href: '/subscribe',
+  label: 'Subscribe',
+};
 
 const topics = [
   { href: '/business-management', label: 'Business Mgmt' },
@@ -12,26 +18,58 @@ const topics = [
   { href: '/snowpro', label: `<img src=${snowProNav} />` },
 ];
 
-const resources = [
-  { href: '/magazine', label: 'Magazine' },
+const secondary = [
   { href: '/awards', label: 'Awards' },
   { href: '/videos', label: 'Videos' },
   { href: '/expert-columns', label: 'Expert Columns' },
   { href: '/webinars', label: 'Webinars' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
-  { href: '/advertise', label: 'Advertise' },
+  { href: '/https://www.landscapenetworkmediakit.com/', label: 'Advertise' },
   { href: '/contact-us', label: 'Contact Us' },
 ];
 
+const exclusives = [
+  { href: '/awards', label: 'Awards' },
+  { href: '/events', label: 'Events' },
+  { href: '/directory', label: 'Directory' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/videos', label: 'Videos' },
+  { href: '/webinars', label: 'Webinars' },
+  // { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+];
+
+const expertInsights = [
+  // { href: '/blogs', label: 'Blogs' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+];
+
+const utilities = [
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
+  { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
+];
+
+const mobileMenu = {
+  user,
+  primary: [
+    ...topics,
+  ],
+  secondary: [
+    ...secondary,
+    { href: '/events', label: 'Events' },
+    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/awards', label: 'Awards' },
+    { href: '/page/Subscribe-Links', label: 'Magazines' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg', label: 'Newsletters' },
+    { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+  ],
+};
+
 const tertiaryItems = [
-  {
-    href: 'https://acbm.dragonforms.com/GIPROSnew&pk=GIP',
-    label: 'Magazine',
-    icon: 'book',
-    forceLabel: true,
-    target: '_blank',
-  },
   {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=GIPROSprefs&pk=managepref',
     label: 'Newsletter',
@@ -39,24 +77,29 @@ const tertiaryItems = [
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
+const tertiary = { items: [...tertiaryItems] };
+
 module.exports = {
+  type: 'navbar-c',
+  promos: [
+    {
+      title: subscribe.label,
+      callToAction: subscribe.label,
+      link: subscribe.href,
+    },
+  ],
+  user,
+  mobileMenu,
+  topics,
   primary: {
-    items: resources,
+    items: secondary,
   },
   secondary: {
     items: topics,
   },
-  tertiary: {
-    items: tertiaryItems,
-  },
+  tertiary,
   contexts: [
     {
       when: ['/business-management'],
@@ -161,7 +204,7 @@ module.exports = {
     },
     {
       when: ['/awards'],
-      secondary: { items: resources },
+      secondary: { items: topics },
       tertiary: { items: tertiaryItems },
       primary: {
         items: [
@@ -172,52 +215,38 @@ module.exports = {
     },
   ],
 
-  footer: {
-    items: [
-      { href: '/contact-us', label: 'Contact Us' },
-      { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-      { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-    ],
-  },
-  menu: [
-    {
+  toggleMenu: {
+    about: {
+      // label: 'About',
+      // items: utilities,
+    },
+    col1: {
       label: 'Topics',
       items: [
-        { href: '/business-management', label: 'Business Management' },
-        { href: '/design-installation', label: 'Design-Build' },
-        { href: '/irrigation-water-management', label: 'Irrigation & Water Management' },
-        { href: '/lawn-care', label: 'Lawn Care' },
-        { href: '/mowing-maintenance', label: 'Mowing & Maintenance' },
-        { href: '/tree-ornamental', label: 'Tree & Ornamental' },
-        { href: '/snowpro', label: `<img src=${snowProMenu} />` },
-        { href: '/industry-updates', label: 'Industry Updates' },
+        ...topics,
       ],
     },
-    {
+    col2: {
+      label: 'Exclusives',
+      items: [
+        ...exclusives,
+      ],
+    },
+    col3: {
+      label: 'Expert Insights',
+      items: expertInsights,
+    },
+    col4: {
       label: 'Resources',
-      items: [
-        { href: '/podcasts', label: 'Podcasts' },
-        { href: '/premium-content', label: 'Premium Content' },
-        { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=GIPROSprefs&pk=managepref', label: 'Newsletters', target: '_blank' },
-        { href: '/magazine', label: 'Magazines' },
-        { href: '/videos', label: 'Videos' },
-        { href: 'https://cms.megaphone.fm/channel/grassroots?selected=ACBMI1756535736', target: '_blank', label: 'Podcast' },
-        { href: '/expert-columns', label: 'Expert Columns' },
-        { href: '/awards', label: 'Awards' },
-        { href: '/webinars', label: 'Webinars' },
-        { href: '/events', label: 'Events' },
-        { href: '/directory', label: 'Directory' },
-      ],
+      items: utilities,
     },
-    {
-      label: 'User Tools',
-      items: [
-        { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-        { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-      ],
-    },
-  ],
+  },
+  footer: {
+    topics,
+    more: exclusives,
+    items: [
+      ...utilities,
+      { href: '/site-map', label: 'Site Map' },
+    ],
+  },
 };

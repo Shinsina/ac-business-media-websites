@@ -86,6 +86,7 @@ services:
       LIVERELOAD_PORT: 19710
       OMEDA_INPUT_ID: ${GIP_OMEDA_INPUT_ID-(unset)}
       HOST: www-acbm-gip.dev.parameter1.com
+      MINDFUL_PRESTITIAL_ID: ${GIP_MINDFUL_PRESTITIAL_ID-}
     hostname: www-acbm-gip.dev.parameter1.com
     ports:
       - "9710:80"

@@ -1,109 +1,45 @@
-module.exports = {
-  basePath: 'Green_Industry_Pros',
-  pathMaps: [
-    {
-      alias: 'default',
-      map: {
-        lb1: 'default/lb1',
-        'lb-sticky-bottom': 'default/lb1',
-        rail1: 'default/rail1',
-        rail2: 'default/rail1',
-        'infinite-rail': 'default/rail1',
-        'infinite-interstitial': 'default/rail1',
-        'in-content': 'default/rail1',
-        reskin: 'default/reskin',
-      },
-    },
-    {
-      alias: 'business-management',
-      map: {
-        lb1: 'business-management/lb1',
-        'lb-sticky-bottom': 'business-management/lb1',
-        rail1: 'business-management/rail1',
-        rail2: 'business-management/rail1',
-        'infinite-rail': 'business-management/rail1',
-        'infinite-interstitial': 'business-management/rail1',
-        'in-content': 'business-management/rail1',
-        reskin: 'business-management/reskin',
-      },
-    },
-    {
-      alias: 'mowing-maintenance',
-      map: {
-        lb1: 'mowing-maintenance/lb1',
-        'lb-sticky-bottom': 'mowing-maintenance/lb1',
-        rail1: 'mowing-maintenance/rail1',
-        rail2: 'mowing-maintenance/rail1',
-        'infinite-rail': 'mowing-maintenance/rail1',
-        'infinite-interstitial': 'mowing-maintenance/rail1',
-        'in-content': 'mowing-maintenance/rail1',
-        reskin: 'mowing-maintenance/reskin',
-      },
-    },
-    {
-      alias: 'lawn-care',
-      map: {
-        lb1: 'lawn-care-renovation/lb1',
-        'lb-sticky-bottom': 'lawn-care-renovation/lb1',
-        rail1: 'lawn-care-renovation/rail1',
-        rail2: 'lawn-care-renovation/rail1',
-        'infinite-rail': 'lawn-care-renovation/rail1',
-        'infinite-interstitial': 'lawn-care-renovation/rail1',
-        'in-content': 'lawn-care-renovation/rail1',
-        reskin: 'lawn-care-renovation/reskin',
-      },
-    },
-    {
-      alias: 'design-installation',
-      map: {
-        lb1: 'design-installation/lb1',
-        'lb-sticky-bottom': 'design-installation/lb1',
-        rail1: 'design-installation/rail1',
-        rail2: 'design-installation/rail1',
-        'infinite-rail': 'design-installation/rail1',
-        'infinite-interstitial': 'design-installation/rail1',
-        'in-content': 'design-installation/rail1',
-        reskin: 'design-installation/reskin',
-      },
-    },
-    {
-      alias: 'irrigation-water-management',
-      map: {
-        lb1: 'irrigation-water-management/lb1',
-        'lb-sticky-bottom': 'irrigation-water-management/lb1',
-        rail1: 'irrigation-water-management/rail1',
-        rail2: 'irrigation-water-management/rail1',
-        'infinite-rail': 'irrigation-water-management/rail1',
-        'infinite-interstitial': 'irrigation-water-management/rail1',
-        'in-content': 'irrigation-water-management/rail1',
-        reskin: 'irrigation-water-management/reskin',
-      },
-    },
-    {
-      alias: 'tree-ornamental',
-      map: {
-        lb1: 'tree-ornamental/lb1',
-        'lb-sticky-bottom': 'tree-ornamental/lb1',
-        rail1: 'tree-ornamental/rail1',
-        rail2: 'tree-ornamental/rail1',
-        'infinite-rail': 'tree-ornamental/rail1',
-        'infinite-interstitial': 'tree-ornamental/rail1',
-        'in-content': 'tree-ornamental/rail1',
-        reskin: 'tree-ornamental/reskin',
-      },
-    },
-    {
-      alias: 'snowpro',
-      map: {
-        lb1: 'snow-ice-management/lb1',
-        'lb-sticky-bottom': 'snow-ice-management/lb1',
-        rail1: 'snow-ice-management/rail1',
-        rail2: 'snow-ice-management/rail1',
-        'infinite-rail': 'snow-ice-management/rail1',
-        'infinite-interstitial': 'snow-ice-management/rail1',
-        'in-content': 'snow-ice-management/rail1',
-        reskin: 'snow-ice-management/reskin',
-      },
-    },
-  ],
-};
+const configureGAM = require('@ac-business-media/package-global/config/gam');
+
+const basePath = 'Green_Industry_Pros';
+
+const config = configureGAM({ basePath });
+
+config.setAliasAdUnits('default', [
+  { name: 'top-leaderboard', templateName: 'LEADERBOARD', path: '/default/lb1' },
+  { name: 'leaderboard', templateName: 'LEADERBOARD', path: '/default/lb1' },
+  { name: 'lb-sticky-bottom', templateName: 'LB-STICKY-BOTTOM', path: '/default/lb1' },
+  { name: 'rotation', templateName: 'ROTATION', path: '/default/rail1' },
+  { name: 'rotation-rail', templateName: 'ROTATION-RAIL', path: '/default/rail1' },
+  { name: 'top-rotation', templateName: 'TOP-ROTATION', path: '/default/rail1' },
+  { name: 'top-rotation-mobile', templateName: 'TOP-ROTATION-MOBILE', path: '/default/rail1' },
+  { name: 'top-rotation-desktop', templateName: 'TOP-ROTATION-DESKTOP', path: '/default/rail1' },
+  { name: 'inline-content-mobile', templateName: 'INLINE-CONTENT-MOBILE', path: '/default/rail1' },
+  { name: 'inline-content-desktop', templateName: 'INLINE-CONTENT-DESKTOP', path: '/default/rail1' },
+  { name: 'reskin', path: '/default/reskin' },
+]);
+
+const aliases = [
+  { alias: 'business-management', prefix: 'business-management' },
+  { alias: 'mowing-maintenance', prefix: 'mowing-maintenance' },
+  { alias: 'lawn-care', prefix: 'lawn-care' },
+  { alias: 'design-installation', prefix: 'design-installation' },
+  { alias: 'irrigation-water-management', prefix: 'irrigation-water-management' },
+  { alias: 'tree-ornamental', prefix: 'tree-ornamental' },
+  { alias: 'snowpro', prefix: 'snowpro' },
+];
+
+aliases.forEach(({ alias, prefix = alias }) => config.setAliasAdUnits(alias, [
+  { name: 'top-leaderboard', templateName: 'LEADERBOARD', path: `/${prefix}/lb1` },
+  { name: 'leaderboard', templateName: 'LEADERBOARD', path: `/${prefix}/lb1` },
+  { name: 'footer-leaderboard', templateName: 'FOOTER-LEADERBOARD', path: `/${prefix}/lb1` },
+  { name: 'rotation', templateName: 'ROTATION', path: `/${prefix}/rail1` },
+  { name: 'rotation-rail', templateName: 'ROTATION-RAIL', path: `/${prefix}/rail1` },
+  { name: 'top-rotation', templateName: 'TOP-ROTATION', path: `/${prefix}/rail1` },
+  { name: 'top-rotation-mobile', templateName: 'TOP-ROTATION-MOBILE', path: `/${prefix}/rail1` },
+  { name: 'top-rotation-desktop', templateName: 'TOP-ROTATION-DESKTOP', path: `/${prefix}/rail1` },
+  { name: 'inline-content-mobile', templateName: 'INLINE-CONTENT-MOBILE', path: `/${prefix}/rail1` },
+  { name: 'inline-content-desktop', templateName: 'INLINE-CONTENT-DESKTOP', path: `/${prefix}/rail1` },
+  { name: 'reskin', path: `/${prefix}/reskin` },
+]));
+
+module.exports = config;
