@@ -139,21 +139,6 @@ services:
       - "9714:80"
       - "19714:19714"
 
-  rental:
-    <<: *site-cmd
-    working_dir: /root/sites/rentalproductnews.com
-    environment:
-      <<: *env
-      PORT: 80
-      EXPOSED_PORT: 9719
-      LIVERELOAD_PORT: 19719
-      OMEDA_INPUT_ID: ${RENTAL_OMEDA_INPUT_ID-(unset)}
-      HOST: www-acbm-rental.dev.parameter1.com
-    hostname: www-acbm-rental.dev.parameter1.com
-    ports:
-      - "9719:80"
-      - "19719:19719"
-
   fcp:
     <<: *site-cmd
     working_dir: /root/sites/forconstructionpros.com
