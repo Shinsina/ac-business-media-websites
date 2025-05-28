@@ -810,3 +810,28 @@ label {
 }
 /*! purgecss end ignore */
 /*! critical:end */
+
+/*! critical:start|media-center */
+/*! purgecss start ignore */
+.media-center-section {
+  &__header {
+    margin-bottom: map-get($spacers, block);
+    font-family: $theme-font-family-sans-serif;
+    font-size: 20px;
+    font-weight: $font-weight-bold;
+    line-height: 1.2;
+  }
+
+  &__view-more {
+    font-size: 14px;
+    font-weight: $font-weight-bold;
+    a {
+      &::after {
+        margin-left: .25rem;
+        content: "\00BB";
+      }
+    }
+  }
+}
+/*! purgecss end ignore */
+/*! critical:end */
