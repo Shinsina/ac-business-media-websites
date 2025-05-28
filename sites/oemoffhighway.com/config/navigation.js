@@ -1,3 +1,10 @@
+const user = require('@ac-business-media/package-global/config/user');
+
+const subscribe = {
+  href: '/subscribe',
+  label: 'Subscribe',
+};
+
 const secondaryItems = [
   { href: '/engines', label: 'Engines' },
   { href: '/drivetrains', label: 'Drivetrains' },
@@ -8,49 +15,101 @@ const secondaryItems = [
   { href: '/market-analysis', label: 'Market Analysis' },
 ];
 
+const topics = [
+  { href: '/engines', label: 'Engines' },
+  { href: '/drivetrains', label: 'Drivetrains' },
+  { href: '/fluid-power', label: 'Fluid Power' },
+  { href: '/electronics', label: 'Electronics' },
+  { href: '/operator-cab', label: 'Operator Cab' },
+  { href: '/engineering-manufacturing', label: 'Manufacturing' },
+  { href: '/market-analysis', label: 'Market Analysis' },
+];
+
+const secondary = [
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/webinars', label: 'Webinars' },
+  { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/videos', label: 'Videos' },
+  { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/contact-us', label: 'Contact Us' },
+];
+
+const exclusives = [
+  { href: '/directory', label: 'Component Directory' },
+  { href: '/specguide', label: 'Spec Guide' },
+  { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
+  { href: '/premium-content', label: 'Premium Content' },
+  { href: '/podcasts', label: 'Podcasts' },
+  { href: '/videos', label: 'Videos' },
+  { href: '/webinars', label: 'Webinars' },
+];
+
+const expertInsights = [
+  { href: '/events', label: 'Events Calendar' },
+  { href: '/magazine', label: 'Magazine' },
+  { href: '/media-center/whitepapers-ebooks', label: 'White Papers & eBooks' },
+  { href: '/expert-columns', label: 'Expert Columns' },
+  { href: '/awards', label: 'Awards' },
+];
+
+const utilities = [
+  { href: '/contact-us', label: 'Contact Us' },
+  { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
+  { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
+  { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
+];
+
+const mobileMenu = {
+  user,
+  primary: [
+    ...topics,
+  ],
+  secondary: [
+    ...secondary,
+    { href: '/events', label: 'Events' },
+    { href: '/whitepapers', label: 'White Papers' },
+    { href: '/expert-columns', label: 'Expert Columns' },
+    { href: '/awards', label: 'Awards' },
+    { href: '/profit-matters', label: 'Profit Matters' },
+    { href: '/page/Subscribe-Links', label: 'Magazines' },
+    { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref', label: 'Newsletters' },
+    { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
+  ],
+};
+
 const tertiaryItems = [
   {
-    href: 'https://oemoffhighway.dragonforms.com/OOH_new&pk=OEM',
-    label: 'Magazine',
-    icon: 'book',
-    forceLabel: true,
-    target: '_blank',
-  },
-  {
     href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref',
-    label: 'Newsletter',
+    label: 'Newsletters',
     icon: 'mail',
     forceLabel: true,
     target: '_blank',
   },
-  {
-    href: '/search',
-    label: 'Search',
-    icon: 'search',
-    forceLabel: true,
-  },
 ];
 
+const tertiary = { items: [...tertiaryItems, ...user.items] };
+
 module.exports = {
-  secondary: {
-    items: secondaryItems,
-  },
+  type: 'navbar-c',
+  promos: [
+    {
+      title: subscribe.label,
+      callToAction: subscribe.label,
+      link: subscribe.href,
+    },
+  ],
+  user,
+  mobileMenu,
+  topics,
   primary: {
-    items: [
-      { href: '/magazine', label: 'Magazine' },
-      { href: '/podcasts', label: 'Podcast' },
-      { href: '/webinars', label: 'Webinars' },
-      { href: 'https://www.oemsummit.com/', label: 'OEM Summit', target: '_blank' },
-      { href: '/expert-columns', label: 'Expert Columns' },
-      { href: '/premium-content', label: 'Premium Content' },
-      { href: '/videos', label: 'Videos' },
-      { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/contact-us', label: 'Contact Us' },
-    ],
+    items: secondary,
   },
-  tertiary: {
-    items: tertiaryItems,
+  secondary: {
+    items: topics,
   },
+  tertiary,
   contexts: [
     {
       when: ['/engines'],
@@ -154,57 +213,38 @@ module.exports = {
       },
     },
   ],
-  footer: {
-    items: [
-      { href: '/contact-us', label: 'Contact Us' },
-      { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-      { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-      { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-    ],
-  },
-  menu: [
-    {
+  toggleMenu: {
+    about: {
+      // label: 'About',
+      // items: utilities,
+    },
+    col1: {
       label: 'Topics',
       items: [
-        { href: '/engines', label: 'Engines' },
-        { href: '/drivetrains', label: 'Drivetrains' },
-        { href: '/fluid-power', label: 'Fluid Power' },
-        { href: '/electronics', label: 'Electronics' },
-        { href: '/operator-cab', label: 'Operator Cab' },
-        { href: '/engineering-manufacturing', label: 'Engineering & Manufacturing' },
-        { href: '/market-analysis', label: 'Market Analysis' },
+        ...topics,
       ],
     },
-    {
+    col2: {
+      label: 'Exclusives',
+      items: [
+        ...exclusives,
+      ],
+    },
+    col3: {
+      label: 'Expert Insights',
+      items: expertInsights,
+    },
+    col4: {
       label: 'Resources',
-      items: [
-        { href: '/magazine', label: 'Magazine' },
-        { href: '/podcasts', label: 'Podcast' },
-        { href: '/webinars', label: 'Webinars' },
-        { href: 'https://www.oemsummit.com/', label: 'OEM Industry Summit', target: '_blank' },
-        { href: '/expert-columns', label: 'Expert Columns' },
-        { href: '/premium-content', label: 'Premium Content' },
-        { href: '/specguide', label: 'Engine Spec Guide' },
-        { href: '/awards', label: 'Awards' },
-        { href: '/videos', label: 'Videos' },
-        { href: '/events', label: 'Event Calendar' },
-        { href: '/directory', label: 'Component Directory' },
-        { href: '/media-center/whitepapers-ebooks', label: 'White Papers & E-Books' },
-        { href: '/minexpo-2024', label: 'MINExpo 2024' },
-        { href: '/bauma', label: 'bauma' },
-      ],
+      items: utilities,
     },
-    {
-      label: 'User Tools',
-      items: [
-        { href: '/page/sitemap', label: 'Site Section Map' },
-        { href: 'https://acbusiness.dragonforms.com/loading.do?omedasite=OOHprefs&pk=managepref', label: 'Newsletters', target: '_blank' },
-        { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
-        { href: '/magazine', label: 'Current Issue' },
-        { href: '/contact-us', label: 'Contact Us' },
-        { href: '/page/privacy-policy', label: 'Privacy Policy', target: '_blank' },
-        { href: '/page/terms-conditions', label: 'Terms & Conditions', target: '_blank' },
-      ],
-    },
-  ],
+  },
+  footer: {
+    topics,
+    more: exclusives,
+    items: [
+      ...utilities,
+      { href: '/site-map', label: 'Site Map' },
+    ],
+  },
 };

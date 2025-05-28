@@ -1,22 +1,25 @@
-const omeda = require('@ac-business-media/refresh-theme/config/omeda');
+const omeda = require('./omeda');
 const specGuides = require('./spec-guides');
-const dragonForms = require('./dragon-forms');
-const events = require('./events');
 const gam = require('./gam');
+const mindfulAds = require('./mindful-ads');
 const nativeX = require('./native-x');
 const navigation = require('./navigation');
+const newsletter = require('./newsletter');
 const identityX = require('./identity-x');
 const omedaIdentityX = require('./omeda-identity-x');
+const pageDetails = require('./page-details');
 
 module.exports = {
   // module configs
   specGuides,
-  dragonForms,
-  events,
+  expertColumnsGuidelineId: 22118514,
   gam,
+  mindfulAds,
   nativeX,
   navigation,
-  omeda: omeda({}),
+  newsletter,
+  pageDetails,
+  omeda,
   identityX,
   omedaIdentityX,
   idxNavItems: {
@@ -25,6 +28,13 @@ module.exports = {
       'navigation.menu.2.items',
       'navigation.tertiary.items',
     ],
+  },
+  homeRecommendedAlias: 'home/recommended',
+  showHomeVideoNetworkBlock: true,
+  sectionFeed: {
+    imageOptions: { w: 240, h: 135, ar: '16:9' },
+    mobileImageOptions: { w: 240, h: 135, ar: '16:9' },
+    modifiers: ['section-feed-mobile-cards'],
   },
   // theme configs
   company: 'IRONMARKETS, LLC',
@@ -55,28 +65,8 @@ module.exports = {
     { provider: 'flipboard', href: 'https://flipboard.com/@OEMOffHighway', target: '_blank' },
     { provider: 'instagram', href: 'https://www.instagram.com/oemoffhighway/', target: '_blank' },
   ],
-  radix: {
-    enabled: true,
-    url: 'https://radix.mindful-web.parameter1.com',
-    appId: '3415bd29-da4c-463a-8c3f-fce02de88347',
-    submissionFieldIds: [
-      { name: 'comments', id: '580f6cc935ab46ff40b015b7' },
-    ],
-  },
   gtm: {
     containerId: 'GTM-KFFMFV4',
-  },
-  mediaFuse: {
-    id: 6063,
-  },
-  gcse: {
-    id: '017383739850048358259:aj4j1qbs7ai',
-  },
-  wufoo: {
-    userName: 'acbm',
-  },
-  magazines: {
-    description: '',
   },
   contactUs: {
     notificationDefaults: {
