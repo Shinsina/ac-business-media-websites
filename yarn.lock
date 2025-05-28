@@ -964,6 +964,15 @@
     "@mindful-web/marko-web-deferred-script-loader" "^1.11.9"
     "@mindful-web/object-path" "^1.11.9"
 
+"@mindful-web/marko-web-photoswipe@^1.18.1":
+  version "1.18.1"
+  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-photoswipe/-/marko-web-photoswipe-1.18.1.tgz#c2ff54eefb1d43b71a45812f169a4c24f158b3bb"
+  integrity sha512-qYaoHOO7tWWrEhrBY6Xypcojjs2RPRT133+3gFgldK75xXf+6l9z9xCAikEVqTPauRdFCI/ovZvNUi8KlxVV5A==
+  dependencies:
+    "@mindful-web/image" "^1.18.1"
+    "@mindful-web/object-path" "^1.11.9"
+    photoswipe "^4.1.3"
+
 "@mindful-web/marko-web-recaptcha@^1.0.0":
   version "1.0.0"
   resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-recaptcha/-/marko-web-recaptcha-1.0.0.tgz#5937efbea6a81837730735d60acba7cc13b7a836"
@@ -8272,6 +8281,11 @@ performance-now@^2.1.0:
   version "2.1.0"
   resolved "https://registry.yarnpkg.com/performance-now/-/performance-now-2.1.0.tgz#6309f4e0e5fa913ec1c69307ae364b4b377c9e7b"
   integrity sha512-7EAHlyLHI56VEIdK57uwHdHKIaAGbnXPiw0yWbarQZOKaKpvUIgW0jWRVLiatnM+XXlSwsanIBH/hzGMJulMow==
+
+photoswipe@^4.1.3:
+  version "4.1.3"
+  resolved "https://registry.yarnpkg.com/photoswipe/-/photoswipe-4.1.3.tgz#59f49494eeb9ddab5888d03392926a19bc197550"
+  integrity sha512-89Z43IRUyw7ycTolo+AaiDn3W1EEIfox54hERmm9bI12IB9cvRfHSHez3XhAyU8XW2EAFrC+2sKMhh7SJwn0bA==
 
 picocolors@^1.0.0:
   version "1.0.0"
