@@ -1,15 +1,10 @@
-const configure = require('@ac-business-media/refresh-theme/config/omeda-identity-x');
-const configureOmeda = require('@ac-business-media/refresh-theme/config/omeda');
+const config = require('@ac-business-media/package-global/config/omeda-identity-x');
+const omedaConfig = require('./omeda');
 const idxConfig = require('./identity-x');
 
-module.exports = configure({
-  omedaConfig: configureOmeda({}),
+module.exports = config({
+  omedaConfig,
   idxConfig,
   rapidIdentProductId: 15356,
   websiteBehaviorAttributeId: 451160,
-  onAuthenticationSuccess: {
-    autoSignupDeploymentTypes: [
-      { id: 5125, optedIn: true },
-    ],
-  },
 });
