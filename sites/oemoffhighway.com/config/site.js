@@ -43,6 +43,9 @@ module.exports = {
     enabled: true,
     cookieDomain: process.env.NODE_ENV === 'production' ? 'oemoffhighway.com' : '',
   },
+  wufoo: {
+    userName: 'acbm',
+  },
   logos: {
     navbar: {
       src: 'https://img.oemoffhighway.com/files/base/acbm/static/OEM_Logo2019_Reversed_NoTag.png?h=45&auto=format,compress',
