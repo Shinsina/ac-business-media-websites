@@ -3,7 +3,7 @@ import defaultValue from "@mindful-web/marko-core/utils/default-value";
 import publicationListFragment from "@mindful-web/marko-web-theme-monorail-magazine/graphql/fragments/magazine-publication-list";
 import latestIssueFragment from "@mindful-web/marko-web-theme-monorail-magazine/graphql/fragments/latest-issue";
 
-$ const { site, req, GAM } = out.global;
+$ const { config, site, req, GAM } = out.global;
 
 $ const newsletterUrl = site.get('newsletter.externalUrl');
 
@@ -14,6 +14,7 @@ $ const publicationIds = site.getAsArray("magazines.publicationIds");
 $ const requiresCoverImage = defaultValue(input.requiresCoverImage, true);
 $ const withHeader = defaultValue(input.withHeader, true);
 $ const link = { class: "btn btn-primary" }
+$ const siteId = get(config, "websiteContext.id");
 
 <marko-web-default-page-layout type=type title=title description=description>
   <@head>
@@ -36,8 +37,24 @@ $ const link = { class: "btn btn-primary" }
             </if>
           </div>
         </div>
-        <marko-web-query|{ nodes }| name="magazine-publications" params={ publicationIds: publicationIds, queryFragmet: publicationListFragment }>
-          <for|publication| of=nodes>
+        <marko-web-query|{ nodes }| name="magazine-publications" params={ publicationIds: publicationIds, queryFragment: publicationListFragment }>
+          $ const fcpSortedNodes = [];
+          $ // FCP site ID
+          <if(siteId === "53ca8d671784f8066eb2c949")>
+            $ const fcpSortedArray = [
+              "53ca94211784f8066eb2c983",
+              "53ca8f361784f8066eb2c96f",
+              "53ca8d681784f8066eb2c94a",
+              "53ca92621784f8066eb2c97b",
+              "53ca941e1784f8066eb2c982"
+            ];
+            $ nodes.forEach((node) => {
+              const newIndex = fcpSortedArray.findIndex((pubId) => pubId === node.id);
+              fcpSortedNodes[newIndex] = node;
+            });
+          </if>
+          $ const finalNodes = fcpSortedNodes.length ? fcpSortedNodes : nodes;
+          <for|publication| of=finalNodes>
             <marko-web-query|{ node: latestIssue }| name="magazine-latest-issue" params={ publicationId: publication.id, requiresCoverImage, queryFragment: latestIssueFragment }>
               <theme-magazine-publication-card-block publication-id=publication.id issue-id=latestIssue.id latest-issue={ buttons: [] } >
                   <@header>
