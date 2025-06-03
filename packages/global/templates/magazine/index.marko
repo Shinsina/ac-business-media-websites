@@ -65,8 +65,13 @@ $ const siteId = get(config, "websiteContext.id");
                           </marko-web-link>
                         </if>
                         <if(get(latestIssue, "publication.subscribeUrl"))>
+                          $ const text = [
+                            "53ca8d681784f8066eb2c94a",
+                            "53ca92621784f8066eb2c97b",
+                            "53ca941e1784f8066eb2c982"
+                          ].includes(String(publication.id)) && siteId === "53ca8d671784f8066eb2c949" ? "Subscribe to Newsletters" : "Subscribe to Magazine";
                           <marko-web-magazine-publication-subscribe-url tag=null obj=latestIssue.publication link=link>
-                            Subscribe To Magazine
+                            ${text}
                           </marko-web-magazine-publication-subscribe-url>
                         </if>
                         <marko-web-magazine-publication-name tag=null obj=latestIssue.publication link=link>
