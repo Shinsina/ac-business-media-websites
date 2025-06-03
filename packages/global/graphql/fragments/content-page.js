@@ -154,6 +154,27 @@ const factory = ({ useLinkInjectedBody = false, withMagazineSchedules = false } 
       path
       canonicalUrl
     }
+    ... on ContentDocument {
+      authors {
+        edges {
+          node {
+            id
+            name
+            type
+            body
+            labels
+            siteContext {
+              path
+            }
+            primaryImage {
+              id
+              src(input: { options: { auto: "format,compress" } })
+              alt(input: { append: "Headshot" })
+            }
+          }
+        }
+      }
+    }
     ...ContentPageFragment
   }
   ${monorailFragment}
