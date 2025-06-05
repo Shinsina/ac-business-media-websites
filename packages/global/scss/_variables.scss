@@ -48,6 +48,11 @@ $skin-block-header-overline-color: $primary !default;
 $theme-item-header-font-size: 13px;
 $theme-item-header-font-weight: 500;
 
+// Increas font weight on h2 to make bolder and decrease size of h3 tags within body copy
+$theme-heading-h2-font-weight:           800 !default;
+$theme-heading-h3-font-size:             24px !default;
+$theme-heading-h3-font-size-sm:          24px !default;
+
 
 $typography: (
   "header-1": (
