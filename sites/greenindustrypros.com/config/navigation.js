@@ -243,7 +243,15 @@ module.exports = {
   },
   footer: {
     topics,
-    more: exclusives,
+    more: [
+      { href: '/awards', label: 'Awards' },
+      { href: '/events', label: 'Events' },
+      { href: '/directory', label: 'Directory' },
+      { href: '/podcasts', label: 'Podcasts' },
+      { href: '/videos', label: 'Videos' },
+      { href: '/webinars', label: 'Webinars' },
+      { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise', target: '_blank' },
+    ],
     items: [
       ...utilities,
       { href: '/site-map', label: 'Site Map' },
