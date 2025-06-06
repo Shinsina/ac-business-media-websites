@@ -28,7 +28,7 @@ export default {
   created() {
     cookies.set(this.cookieName, this.cookieValue, { expires: this.expires });
     this.updateAd();
-    const elements = document.querySelectorAll('.hideeOverlayLink');
+    const elements = document.querySelectorAll('.hideOverlayLink');
     elements.forEach((element) => {
       element.addEventListener('click', (e) => {
         e.preventDefault();
@@ -37,7 +37,7 @@ export default {
     });
   },
   beforeDestroy() {
-    const elements = document.querySelectorAll('.hideeOverlayLink');
+    const elements = document.querySelectorAll('.hideOverlayLink');
     elements.forEach((element) => {
       element.removeListener('click', (e) => {
         e.preventDefault();

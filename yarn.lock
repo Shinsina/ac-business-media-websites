@@ -1074,10 +1074,10 @@
     node-fetch "^2.6.9"
     ua-parser-js "^1.0.33"
 
-"@mindful-web/marko-web@^1.20.2":
-  version "1.20.2"
-  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web/-/marko-web-1.20.2.tgz#df414224b35e07018042abb27cecd85414463cad"
-  integrity sha512-N3TxBx8lomtA+KGJGcY9BK8jtQmg5iFb1e0m66Mt2D/Dv1Ol/4C2ObFoJ93PtAsIUdRhEVLmK1zTCsPgSLYbjw==
+"@mindful-web/marko-web@^1.24.1":
+  version "1.24.1"
+  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web/-/marko-web-1.24.1.tgz#ee56d261c890e346dc5bad90dc084eee43ac22aa"
+  integrity sha512-rQpP1hh0IwVrpNNMAN+rhd+Ndq1zvS9Ih1EPvd17EInuqiGDwaFTzrJMBP/yJklZ60aokA+aU2NUwBtIxlxjBg==
   dependencies:
     "@godaddy/terminus" "^4.11.2"
     "@mindful-web/apollo-ssr" "^1.0.0"
