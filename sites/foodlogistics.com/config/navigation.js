@@ -346,8 +346,14 @@ module.exports = {
     },
   },
   footer: {
-    topics,
-    more: exclusives,
+    topics: [
+      ...topics,
+      { href: 'https://www.womeninsupplychainforum.com/', label: 'WISC Forum', target: '_blank' },
+    ],
+    more: [
+      ...exclusives,
+      { href: '/awards', label: 'Awards' },
+    ],
     items: [
       ...exclusives,
       ...utilities,

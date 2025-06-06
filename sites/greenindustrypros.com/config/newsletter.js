@@ -14,7 +14,7 @@ const defaults = {
 };
 
 module.exports = {
-  externalUrl: 'https://acbusiness.dragonforms.com/loading.do?omedasite=FCP_prefs_ProgReg',
+  externalUrl: 'https://acbusiness.dragonforms.com/loading.do?omedasite=GIPROSprefs&pk=managepref',
   // uses inline omeda form
   signupBanner: {
     ...defaults,
