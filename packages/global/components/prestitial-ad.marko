@@ -25,10 +25,10 @@ $ if (debug) log('website-banner-fetch input', input);
     limit,
     namespace,
   })>
+    $ const results = getAsArray(resolved, "results").filter((result) => !result.empty);
     <if(resolved.error && process.env.NODE_ENV === 'development')>
       $ throw resolved.error;
     </if>
-    $ const results = getAsArray(resolved, "results").filter((result) => !result.empty);
     <else-if(results.length !== 0)>
       <marko-web-element block-name="ad-container" name="wrapper" modifiers=["template-prestitial"]>
         <div id="prestitialAdContainer">
