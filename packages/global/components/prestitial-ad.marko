@@ -1,5 +1,5 @@
 import { logger, fetchAds } from "@mindful-web/marko-web-mindful-ads/utils";
-import { getAsObject } from "@mindful-web/object-path";
+import { getAsObject, getAsArray } from "@mindful-web/object-path";
 
 $ const { site, config } = out.global;
 $ const adUnit = site.getAsObject("mindfulAds.adUnits.prestitial");
@@ -25,16 +25,17 @@ $ if (debug) log('website-banner-fetch input', input);
     limit,
     namespace,
   })>
+    $ const results = getAsArray(resolved, "results").filter((result) => !result.empty);
     <if(resolved.error && process.env.NODE_ENV === 'development')>
       $ throw resolved.error;
     </if>
-    <else-if(resolved.results && resolved.results.length !== 0)>
+    <else-if(results.length !== 0)>
       <marko-web-element block-name="ad-container" name="wrapper" modifiers=["template-prestitial"]>
         <div id="prestitialAdContainer">
           <div id="overlayWrapper">
             <div id="overlayHeader">
               <div>
-                <a class="hideeOverlayLink" href="javascript:void(0)">Continue to Site <span>»</span></a><br>
+                <a class="hideOverlayLink" href="javascript:void(0)">Continue to Site <span>»</span></a><br>
                 <span>Site will load in <span id="prestitialSeconds">15</span> seconds</span>
               </div>
               <theme-site-navbar-logo
@@ -47,11 +48,12 @@ $ if (debug) log('website-banner-fetch input', input);
             </div>
             <div id="overlayOuter">
                 <div>
-                    <div id="overlayHeaderMobile">
-                      <a class="hideeOverlayLink" href="javascript:void(0)">
-                        Continue to Site »
-                      </a>
-                      <a class="hideeOverlayLink" href="javascript:void(0)">X</a></div>
+                  <div id="overlayHeaderMobile">
+                    <a class="hideOverlayLink" href="javascript:void(0)">
+                      Continue to Site »
+                    </a>
+                    <a class="hideOverlayLink" href="javascript:void(0)">X</a>
+                  </div>
                 </div>
                 <div id="overlayHolder">
                   <marko-web-mindful-ads-render
