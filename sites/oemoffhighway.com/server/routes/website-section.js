@@ -27,10 +27,8 @@ const simpleFeeds = [
 
 const withoutAdsAliases = [
   'premium-content',
-  'whitepapers',
-  'km-international-videos',
-  'equipment/USG-your-unrivaled-edge-series',
   'profit-matters/on-site-series',
+  'tackling-downtime-with-volvo-penta',
 ];
 
 module.exports = (app) => {
