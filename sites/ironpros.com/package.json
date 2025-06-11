@@ -45,7 +45,7 @@
     "@mindful-web/marko-web-search": "^1.20.2",
     "@mindful-web/marko-web-social-sharing": "^1.20.0",
     "@mindful-web/marko-web-theme-default": "^1.16.1",
-    "@mindful-web/marko-web-theme-monorail": "^1.23.0",
+    "@mindful-web/marko-web-theme-monorail": "^1.24.2",
     "@mindful-web/object-path": "^1.11.9",
     "@mindful-web/utils": "^1.11.9",
     "@mindful-web/web-cli": "^1.11.9",
