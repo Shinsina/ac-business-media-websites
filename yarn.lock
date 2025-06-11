@@ -1036,10 +1036,10 @@
     graphql-tag "^2.12.6"
     object-path "^0.11.8"
 
-"@mindful-web/marko-web-theme-monorail@^1.23.0":
-  version "1.23.0"
-  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-theme-monorail/-/marko-web-theme-monorail-1.23.0.tgz#703bd2379a44cd92db098be12905ee5d99410006"
-  integrity sha512-kqOBhrByTOth/SKukk+zML9novkqQZ6rGjc3SXHn+U8QM2itKJWuUJtyR0UgOksskf1lr8xCcR9ffJesn4bimw==
+"@mindful-web/marko-web-theme-monorail@^1.24.2":
+  version "1.24.2"
+  resolved "https://registry.yarnpkg.com/@mindful-web/marko-web-theme-monorail/-/marko-web-theme-monorail-1.24.2.tgz#dd1f4b65cfac563b0a57a8a779897ff640501317"
+  integrity sha512-u2+V5jwP0+NOJnBFV1fL+fNH9dwWn8/V0ySyYVYjcfUaAVJKuMrB+O/oADjZdv7P7dspZMMC7e5y/Eh+fdVeBg==
   dependencies:
     "@mindful-web/dayjs" "^1.16.0"
     "@mindful-web/image" "^1.18.1"
