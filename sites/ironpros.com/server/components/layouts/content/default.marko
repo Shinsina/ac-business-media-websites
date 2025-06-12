@@ -48,7 +48,7 @@ $ const displayInquiry = (content) => {
         <div class="page-attribution">
           $ const { company } = content;
           <div class="page-attribution__content-company-name">
-            <if(company.primaryImage && company.primaryImage.src)>
+            <if(company && company.primaryImage && company.primaryImage.src)>
               <marko-web-content-name tag="span" block-name="page-attribution" obj=company link=true>
                 <global-company-logo content=company />
               </marko-web-content-name>
