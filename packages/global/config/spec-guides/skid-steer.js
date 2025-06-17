@@ -9,9 +9,8 @@ module.exports = {
   ],
   seeAlso: '<p>Also check out the interactive <a href="/specguide/excavator"><strong><u>Excavator Spec Guide</u></strong></a>, and the components that go into your equipment using the <a href="https://www.oemoffhighway.com/specguide" target="_blank" rel="nofollow"><strong><u>OEM Off-Highway Spec Guides</u></strong></a>.</p>',
   image: {
-    src: 'https://img.forconstructionpros.com/files/base/acbm/fcp/image/static/skidsteerlarge.jpg',
+    src: 'https://img.forconstructionpros.com/files/base/acbm/fcp/image/static/2025-skid-steer-spec-guide.png',
   },
-  downloadLink: '/21563130',
   sheetSrc: 'https://content-sheets.googleapis.com/v4/spreadsheets/12TC912nI227058ho8_zrLwYYzp7P2T7zZDCXO0ZTSZw/values/Sheet1',
   columns: {
     manufacturer: {

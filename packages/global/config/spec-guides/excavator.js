@@ -11,7 +11,6 @@ module.exports = {
   image: {
     src: 'https://img.forconstructionpros.com/files/base/acbm/fcp/image/static/excavator.jpg',
   },
-  downloadLink: '/22916349',
   sheetSrc: 'https://content-sheets.googleapis.com/v4/spreadsheets/1LYU3btf5iNzaBdONjMvZmK7KiEDxSUofUR6fvJGxU2Q/values/Excavator-2016',
   columns: {
     company: {
