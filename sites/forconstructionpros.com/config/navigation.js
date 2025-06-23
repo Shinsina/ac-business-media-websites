@@ -179,11 +179,9 @@ module.exports = {
       tertiary,
       primary: {
         items: [
-          { href: '/asphalt/additives', label: 'Additives' },
-          { href: '/asphalt/plants', label: 'Plants' },
-          { href: '/asphalt/recycling', label: 'Recycling' },
-          { href: '/asphalt/pavers', label: 'Pavers' },
-          { href: '/asphalt/material-transfer-vehicles', label: 'MTV\'s' },
+          { href: '/asphalt/production', label: 'Production' },
+          { href: '/asphalt/business', label: 'Business' },
+          { href: '/asphalt/application', label: 'Application' },
         ],
       },
     },
@@ -220,9 +218,9 @@ module.exports = {
       tertiary,
       primary: {
         items: [
-          { href: '/pavement-maintenance/sweepers', label: 'Sweepers' },
-          { href: '/pavement-maintenance/marking-striping', label: 'Marking & Striping' },
-          { href: '/pavement-maintenance/preservation-maintenance', label: 'Preservation' },
+          { href: '/pavement-maintenance/blacktop', label: 'Blacktop' },
+          { href: '/pavement-maintenance/maintenance', label: 'Maintenance' },
+          { href: '/pavement-maintenance/business', label: 'Business' },
         ],
       },
     },
