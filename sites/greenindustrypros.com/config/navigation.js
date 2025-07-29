@@ -25,7 +25,7 @@ const secondary = [
   { href: '/webinars', label: 'Webinars' },
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
-  { href: '/https://www.landscapenetworkmediakit.com/', label: 'Advertise' },
+  { href: 'https://www.landscapenetworkmediakit.com/', label: 'Advertise' },
   { href: '/contact-us', label: 'Contact Us' },
 ];
 
