@@ -26,6 +26,7 @@ const secondary = [
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/premium-content', label: 'Premium Content' },
   { href: '/webinars', label: 'Webinars' },
+  { href: '/conexpo', label: 'CONEXPO' },
   // { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
 ];
 
@@ -38,6 +39,7 @@ const exclusives = [
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/videos', label: 'Videos' },
   { href: '/webinars', label: 'Webinars' },
+  { href: '/conexpo', label: 'CONEXPO' },
   // { href: 'https://www.constructionnetworkmediakit.com/', label: 'Advertise', target: '_blank' },
 ];
 
