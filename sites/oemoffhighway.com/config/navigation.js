@@ -34,6 +34,7 @@ const secondary = [
   { href: '/videos', label: 'Videos' },
   { href: 'https://www.oemoffhighwaymediakit.com/', label: 'Advertise', target: '_blank' },
   { href: '/contact-us', label: 'Contact Us' },
+  { href: '/conexpo', label: 'CONEXPO' },
 ];
 
 const exclusives = [
@@ -44,6 +45,7 @@ const exclusives = [
   { href: '/podcasts', label: 'Podcasts' },
   { href: '/videos', label: 'Videos' },
   { href: '/webinars', label: 'Webinars' },
+  { href: '/conexpo', label: 'CONEXPO' },
 ];
 
 const expertInsights = [
